@@ -1,0 +1,495 @@
+
+/* ========================================
+   ABOUT PAGE
+======================================== */
+
+.about-page {
+    width: 90%;
+    max-width: 1400px;
+    min-height: 100vh;
+    margin: 0 auto;
+    color: #F7F9FC;
+    font-family: var(--font-body, 'Inter', sans-serif);
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.about-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 0;
+}
+
+.about-logo {
+    color: #F7F9FC;
+    font-size: 23px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.about-logo:hover {
+    text-shadow: 0 0 20px #548cff;
+}
+
+.about-navbar nav {
+    display: flex;
+    gap: 35px;
+}
+
+.about-navbar nav a {
+    position: relative;
+    text-decoration: none;
+    color: #B8C1D1;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.about-navbar nav a:hover,
+.about-navbar nav a.active {
+    color: #23D5E8;
+}
+
+.about-navbar nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #23D5E8;
+    box-shadow: 0 0 12px #23D5E8;
+}
+
+/* ========================================
+   PAGE HEADING
+======================================== */
+
+.about-hero {
+    padding: 65px 0 90px;
+}
+
+.about-page-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.about-page-heading span,
+.about-label,
+.about-next-section > span {
+    color: #23D5E8;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.about-page-heading h1 {
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: clamp(40px, 5vw, 70px);
+    margin: 18px 0;
+}
+
+.about-page-heading strong,
+.about-intro-content h2 strong {
+    background: linear-gradient(
+        110deg,
+        #FFFFFF,
+        #75B8FF,
+        #A78BFA,
+        #FFFFFF
+    );
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: aboutTextShine 6s linear infinite;
+}
+
+.about-page-heading p {
+    color: #B8C1D1;
+    font-size: 15px;
+}
+
+/* ========================================
+   INTRODUCTION LAYOUT
+======================================== */
+
+.about-intro-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+/* ========================================
+   ORBITAL PORTRAIT
+======================================== */
+
+.about-portrait-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 480px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portrait-glow {
+    position: absolute;
+    inset: 10%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(39, 107, 255, 0.25),
+        rgba(139, 92, 246, 0.12),
+        transparent 70%
+    );
+    filter: blur(30px);
+    animation: portraitPulse 5s ease-in-out infinite;
+}
+
+.about-portrait {
+    position: relative;
+    width: 65%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(117, 184, 255, 0.8);
+    box-shadow:
+        0 0 35px rgba(39, 107, 255, 0.3),
+        0 0 80px rgba(139, 92, 246, 0.2);
+    z-index: 2;
+    background: #0B1026;
+}
+
+.portrait-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+        circle at 35% 25%,
+        #274B83,
+        #111B38 45%,
+        #050816 80%
+    );
+}
+
+.portrait-placeholder > span {
+    font-size: clamp(70px, 10vw, 145px);
+    font-weight: 700;
+    color: #A9C7FF;
+    text-shadow: 0 0 35px #548CFF;
+}
+
+.portrait-placeholder small {
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: #B8C1D1;
+}
+
+.portrait-orbit {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit-one {
+    width: 76%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(35, 213, 232, 0.5);
+    animation: aboutOrbit 16s linear infinite;
+}
+
+.orbit-two {
+    width: 88%;
+    aspect-ratio: 1;
+    border: 1px dashed rgba(139, 92, 246, 0.6);
+    animation: aboutOrbit 30s linear infinite reverse;
+}
+
+.orbit-three {
+    width: 98%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(117, 184, 255, 0.15);
+    animation: aboutOrbit 40s linear infinite;
+}
+
+.portrait-orbit span {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #23D5E8;
+    box-shadow: 0 0 18px #23D5E8;
+}
+
+.orbit-two span {
+    background: #A78BFA;
+    box-shadow: 0 0 18px #A78BFA;
+}
+
+.orbit-three span {
+    background: #FFFFFF;
+    box-shadow: 0 0 18px #FFFFFF;
+}
+
+.portrait-coordinate {
+    position: absolute;
+    color: #8AA3CB;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.coordinate-top {
+    top: 0;
+    left: 0;
+}
+
+.coordinate-bottom {
+    bottom: 0;
+    right: 0;
+}
+
+/* ========================================
+   PERSONAL INTRODUCTION
+======================================== */
+
+.about-intro-content h2 {
+    font-size: clamp(40px, 5vw, 65px);
+    margin: 15px 0 10px;
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+}
+
+.about-intro-content h3 {
+    color: #B8C1D1;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.about-light-line {
+    width: 120px;
+    height: 2px;
+    margin: 25px 0;
+    background: linear-gradient(
+        90deg,
+        #23D5E8,
+        #8B5CF6,
+        transparent
+    );
+    box-shadow: 0 0 15px #276BFF;
+}
+
+.about-intro-content p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #B8C1D1;
+}
+
+/* ========================================
+   INFORMATION CARDS
+======================================== */
+
+.about-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 30px 0;
+}
+
+.about-info-card {
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(84, 140, 255, 0.25);
+    background: linear-gradient(
+        135deg,
+        rgba(17, 27, 56, 0.85),
+        rgba(11, 16, 38, 0.65)
+    );
+    backdrop-filter: blur(12px);
+    transition: transform 0.4s,
+                border-color 0.4s,
+                box-shadow 0.4s;
+}
+
+.about-info-card:hover {
+    transform: translateY(-6px);
+    border-color: #75B8FF;
+    box-shadow: 0 0 25px rgba(84, 140, 255, 0.2);
+}
+
+.about-info-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(117, 184, 255, 0.1),
+        transparent
+    );
+    transition: left 0.7s;
+    pointer-events: none;
+}
+
+.about-info-card:hover::before {
+    left: 130%;
+}
+
+.about-info-card > span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #23D5E8;
+}
+
+.about-info-card h4 {
+    margin: 10px 0 5px;
+    font-size: 14px;
+    color: #E5EDFF;
+}
+
+.about-info-card p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* ========================================
+   EXPLORE BUTTON
+======================================== */
+
+.about-explore-button {
+    display: inline-flex;
+    padding: 14px 25px;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(110deg, #276BFF, #8B5CF6);
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.about-explore-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+}
+
+/* ========================================
+   JOURNEY SECTION
+======================================== */
+
+.about-next-section {
+    padding: 80px 0 120px;
+    text-align: center;
+    scroll-margin-top: 40px;
+    border-top: 1px solid rgba(84, 140, 255, 0.15);
+}
+
+.about-next-section h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    margin: 20px 0;
+}
+
+.about-next-section p {
+    color: #B8C1D1;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes aboutOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes portraitPulse {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes aboutTextShine {
+    from { background-position: 0% 50%; }
+    to { background-position: 250% 50%; }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+    .about-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .about-portrait-container {
+        max-width: 380px;
+    }
+
+    .about-intro-content {
+        max-width: 650px;
+        margin: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-navbar {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .about-navbar nav {
+        gap: 20px;
+    }
+
+    .about-navbar nav a {
+        font-size: 12px;
+    }
+
+    .about-hero {
+        padding-top: 40px;
+    }
+
+    .about-page-heading {
+        margin-bottom: 40px;
+    }
+
+    .about-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-intro-content h3 {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portrait-orbit,
+    .portrait-glow,
+    .about-page-heading strong,
+    .about-intro-content h2 strong {
+        animation: none;
+    }
+}

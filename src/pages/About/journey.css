@@ -1,0 +1,361 @@
+
+/* ========================================
+   JOURNEY SECTION
+======================================== */
+
+.journey-section {
+    padding: 90px 0 110px;
+    border-top: 1px solid rgba(84, 140, 255, 0.15);
+    scroll-margin-top: 30px;
+}
+
+.journey-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.journey-heading > span {
+    color: #23D5E8;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.journey-heading h2 {
+    font-family: var(--font-heading, sans-serif);
+    font-size: clamp(30px, 4vw, 52px);
+    margin: 20px 0;
+}
+
+.journey-heading strong {
+    background: linear-gradient(
+        110deg,
+        #75B8FF,
+        #A78BFA,
+        #23D5E8
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.journey-heading p {
+    color: #B8C1D1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   CONSTELLATION UNIVERSE
+======================================== */
+
+.journey-universe {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 35px;
+    border: 1px solid rgba(84, 140, 255, 0.3);
+    background:
+        radial-gradient(
+            ellipse at 20% 30%,
+            rgba(39, 107, 255, 0.17),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 80% 20%,
+            rgba(139, 92, 246, 0.18),
+            transparent 55%
+        ),
+        rgba(5, 8, 22, 0.85);
+    box-shadow: 0 0 50px rgba(39, 107, 255, 0.08);
+}
+
+.journey-universe::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/textures/milky-way.jpg");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.12;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.journey-coordinates {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #7390BC;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* ========================================
+   CONSTELLATION MAP
+======================================== */
+
+.constellation-container {
+    width: 100%;
+    margin: 20px 0 0;
+}
+
+.constellation-map {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.journey-background-star {
+    animation: journeyTwinkle 5s ease-in-out infinite;
+}
+
+.constellation-node {
+    cursor: pointer;
+    outline: none;
+}
+
+.constellation-halo,
+.constellation-ring,
+.constellation-core {
+    transition: r 0.4s, opacity 0.4s;
+}
+
+.constellation-ring {
+    filter: drop-shadow(0 0 5px var(--star-color));
+}
+
+.constellation-core {
+    filter: drop-shadow(0 0 10px var(--star-color));
+}
+
+.constellation-node:hover .constellation-core,
+.constellation-node:focus-visible .constellation-core {
+    r: 10px;
+}
+
+.constellation-node:hover .constellation-ring,
+.constellation-node:focus-visible .constellation-ring {
+    r: 28px;
+}
+
+.constellation-node[aria-pressed="true"]
+.constellation-ring {
+    animation: journeyStarPulse 2s ease-in-out infinite;
+}
+
+.constellation-year {
+    font-family: var(--font-heading, sans-serif);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.constellation-instruction {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #8AA3CB;
+    margin: 0 0 35px;
+}
+
+/* ========================================
+   MILESTONE DETAIL CARD
+======================================== */
+
+.journey-detail-card {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 180px;
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid var(--journey-accent);
+    background: rgba(11, 16, 38, 0.85);
+}
+
+.journey-detail-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+        ellipse at 100% 0%,
+        var(--journey-accent),
+        transparent 70%
+    );
+    opacity: 0.13;
+}
+
+.journey-detail-content {
+    max-width: 75%;
+}
+
+.journey-category {
+    color: var(--journey-accent);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.journey-detail-content h3 {
+    font-size: clamp(24px, 3vw, 36px);
+    font-family: var(--font-heading, sans-serif);
+    margin: 15px 0;
+}
+
+.journey-detail-content p {
+    color: #B8C1D1;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 0;
+}
+
+.journey-detail-number {
+    font-size: clamp(50px, 8vw, 105px);
+    font-weight: 700;
+    color: var(--journey-accent);
+    opacity: 0.12;
+}
+
+/* ========================================
+   TIMELINE CONTROLS
+======================================== */
+
+.journey-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.journey-controls > button {
+    padding: 11px 20px;
+    background: rgba(17, 27, 56, 0.8);
+    border: 1px solid rgba(84, 140, 255, 0.35);
+    border-radius: 25px;
+    color: #D5E5FF;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.journey-controls > button:hover:not(:disabled) {
+    border-color: #23D5E8;
+    box-shadow: 0 0 20px rgba(35, 213, 232, 0.2);
+    transform: translateY(-2px);
+}
+
+.journey-controls > button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.journey-pagination {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.journey-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    background: #405578;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.journey-dot.active {
+    width: 27px;
+    background: #23D5E8;
+    box-shadow: 0 0 12px #23D5E8;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes journeyTwinkle {
+    0%, 100% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes journeyStarPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 700px) {
+    .journey-section {
+        padding: 65px 0;
+    }
+
+    .journey-universe {
+        padding: 20px;
+    }
+
+    .journey-coordinates {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .constellation-year {
+        font-size: 24px;
+        letter-spacing: 1px;
+    }
+
+    .constellation-instruction {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .journey-detail-card {
+        padding: 20px;
+        min-height: 220px;
+    }
+
+    .journey-detail-content {
+        max-width: 100%;
+    }
+
+    .journey-detail-number {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        z-index: -1;
+    }
+
+    .journey-controls > button {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .journey-pagination {
+        gap: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .journey-background-star,
+    .constellation-ring {
+        animation: none !important;
+    }
+}

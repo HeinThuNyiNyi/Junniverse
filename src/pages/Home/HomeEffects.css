@@ -1,0 +1,45 @@
+/* Cinematic enhancements — loaded after Home.css */
+.home-page .home-name-shine {
+  background: linear-gradient(110deg,#f7f9fc 10%,#77c7ff 35%,#b490ff 55%,#f7f9fc 80%);
+  background-size: 250% 100%; background-clip: text; -webkit-background-clip: text;
+  color: transparent; animation: homeNameShine 7s linear infinite;
+}
+@keyframes homeNameShine { to { background-position: 250% 0; } }
+.home-hero-content > :is(.home-section-label,h1,h2,p,.home-hero-actions) {
+  animation: homeTextArrival .9s both; animation-delay: calc(1.2s + var(--arrival,0) * .16s);
+}
+.home-hero-content h1 { --arrival: 1; }
+.home-hero-content h2 { --arrival: 2; }
+.home-hero-content p { --arrival: 3; }
+.home-hero-content .home-hero-actions { --arrival: 4; }
+@keyframes homeTextArrival { from { opacity:0; translate:0 18px; filter:blur(7px); } to { opacity:1; translate:0 0; filter:blur(0); } }
+.home-hero-content h2::after { content:''; display:block; width:100px; height:2px; margin-top:18px; background:linear-gradient(90deg,#23d5e8,#8b5cf6,transparent); box-shadow:0 0 12px #548cff; }
+.home-page .home-button { position:relative; isolation:isolate; overflow:hidden; }
+.home-button::before { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(110deg,transparent 25%,#ffffff45 50%,transparent 75%); translate:-130% 0; transition:translate .65s; }
+.home-button:hover::before,.home-button:focus-visible::before { translate:130% 0; }
+.home-page .home-button:hover { translate:0 -2px; box-shadow:0 0 25px #548cff55; }
+.home-page .home-preview { --accent:#548cff; --cloud:39,107,255; position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 85% 15%,rgba(var(--cloud),.22),transparent 65%),rgba(8,15,35,.90); border-color:rgba(var(--cloud),.42); rotate: 1 1 0 0deg; transform-origin:center; transition:rotate .2s,box-shadow .4s,border-color .4s; }
+/* Individual transform property avoids overwriting Framer Motion's reveal transform */
+.home-page .home-preview:hover { border-color:var(--accent); box-shadow:0 0 35px rgba(var(--cloud),.22),inset 0 0 32px rgba(var(--cloud),.08); rotate:1 1 0 var(--tilt-y,0deg); }
+.home-page .home-portfolio-preview { --accent:#b28aff; --cloud:139,92,246; }
+.home-page .home-contact-preview { --accent:#23d5e8; --cloud:35,213,232; }
+.home-preview .home-section-label { color:var(--accent); text-shadow:0 0 14px rgba(var(--cloud),.5); }
+.home-preview h2 { text-shadow:0 0 22px rgba(var(--cloud),.28); }
+.home-scan { position:absolute; left:0; right:0; top:0; height:1px; z-index:1; pointer-events:none; background:linear-gradient(90deg,transparent,var(--accent),transparent); box-shadow:0 0 15px var(--accent); animation:homeScan 9s linear infinite; }
+@keyframes homeScan { 0%,12% { top:0; opacity:0; } 20% { opacity:.6; } 78% { opacity:.6; } 90%,100% { top:100%; opacity:0; } }
+.home-page :is(.home-skill-card,.home-project-card,.home-contact-item) { background:linear-gradient(135deg,rgba(var(--cloud),.13),rgba(8,16,36,.75)); border:1px solid rgba(var(--cloud),.27); transition:transform .35s,box-shadow .35s,border-color .35s; }
+.home-page :is(.home-skill-card,.home-project-card,.home-contact-item):hover { transform:translateY(-5px); border-color:var(--accent); box-shadow:0 0 24px rgba(var(--cloud),.24); }
+.home-skill-card h3,.home-contact-item h3 { display:flex; align-items:center; gap:9px; }
+.home-skill-card h3 svg,.home-contact-item h3 svg { flex-shrink:0; color:var(--accent); filter:drop-shadow(0 0 6px var(--accent)); animation:homeIconPulse 4s infinite alternate; animation-delay:calc(var(--item-index,0) * -.7s); }
+@keyframes homeIconPulse { to { filter:drop-shadow(0 0 11px var(--accent)); opacity:.7; } }
+.home-project-card .project-thumbnail svg { transition:transform .6s; }
+.home-project-card:hover .project-thumbnail svg { transform:scale(1.2) rotate(20deg); }
+.home-page .home-logo svg { filter:drop-shadow(0 0 8px #548cff); animation:homeLogoOrbit 14s linear infinite; }
+@keyframes homeLogoOrbit { to { transform:rotate(340deg); } }
+.home-page .home-nav-links a::after { content:''; position:absolute; bottom:-9px; left:0; width:100%; height:2px; background:#23d5e8; transform:scaleX(0); transition:transform .3s; box-shadow:0 0 9px #23d5e8; }
+.home-page .home-nav-links a:is(:hover,.active,:focus-visible)::after { transform:scaleX(1); }
+.home-page .home-footer { position:relative; }
+.home-footer::before { content:''; position:absolute; top:-1px; left:0; width:100%; height:1px; background:linear-gradient(90deg,transparent,#548cff,#b490ff,transparent); background-size:200% 100%; animation:homeNameShine 8s linear infinite; }
+.home-page :is(a,button):focus-visible { outline:2px solid #23d5e8; outline-offset:4px; }
+@media(prefers-reduced-motion:reduce) { .home-page .home-name-shine,.home-hero-content > *,.home-scan,.home-logo svg,.home-footer::before,.home-skill-card h3 svg,.home-contact-item h3 svg { animation:none!important; } .home-page .home-preview:hover { rotate:none; } }
+@media(pointer:coarse) { .home-page .home-preview:hover { rotate:none; } }
