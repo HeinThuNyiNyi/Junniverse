@@ -1,0 +1,606 @@
+/* =========================================
+   JUNNIVERSE 2.0
+   CELESTIAL HOME
+========================================= */
+
+.home-page {
+  --celestial-gold: #E8C68B;
+  --starlight: #F4F5FF;
+
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  color: var(--starlight);
+}
+
+/* =========================================
+   ANIMATED SOLAR BACKGROUND
+========================================= */
+
+.home-page::before {
+  content: "";
+  display: block;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+
+    /* Bright solar core */
+
+    radial-gradient(
+      circle at 4% 0%,
+      #FFFFFF 0px,
+      #FFFBE5 18px,
+      #FFE7A3 35px,
+      rgba(255, 190, 90, 0.5) 55px,
+      transparent 110px
+    ),
+
+    /* Solar corona */
+
+    radial-gradient(
+      circle at 4% 0%,
+      rgba(255, 210, 130, 0.35) 0%,
+      rgba(255, 180, 80, 0.12) 12%,
+      transparent 32%
+    ),
+
+    /* Radiating sunlight */
+
+    conic-gradient(
+      from 0deg at 4% 0%,
+
+      transparent 90deg,
+      rgba(255, 220, 160, 0.08) 92deg,
+      transparent 95deg,
+
+      transparent 110deg,
+      rgba(255, 230, 180, 0.12) 113deg,
+      transparent 117deg,
+
+      transparent 132deg,
+      rgba(255, 210, 140, 0.08) 135deg,
+      transparent 139deg,
+
+      transparent 360deg
+    );
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 35%,
+    transparent 100%
+  );
+
+  animation: solarRadiance 12s ease-in-out infinite;
+}
+
+/* Irregular solar flickering */
+
+@keyframes solarRadiance {
+
+  0%, 100% {
+    opacity: 0.05;
+  }
+
+  10% {
+    opacity: 0.15;
+  }
+
+  20% {
+    opacity: 0.85;
+  }
+
+  30% {
+    opacity: 0.25;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  55% {
+    opacity: 0.1;
+  }
+
+  70% {
+    opacity: 0.65;
+  }
+
+  85% {
+    opacity: 0.05;
+  }
+
+}
+
+/* Remove old cinematic overlay */
+
+.home-page.home-cinematic-entry::after {
+  display: none;
+}
+
+/* =========================================
+   MINIMALIST NAVIGATION
+========================================= */
+
+.home-page .home-navbar {
+  min-height: 80px;
+  padding: 22px 6%;
+
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: none;
+}
+
+.home-page .home-logo {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  color: #FFFFFF;
+}
+
+.home-page .home-logo svg {
+  color: #E8C68B;
+  filter: none;
+  animation: none;
+}
+
+.home-page .home-nav-links {
+  gap: 38px;
+}
+
+.home-page .home-nav-links a {
+  color: #BFC3CE;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.home-page .home-nav-links a:hover,
+.home-page .home-nav-links a.active {
+  color: #FFFFFF;
+}
+
+.home-page .home-nav-links a::after {
+  height: 1px;
+  background: #FFFFFF;
+  box-shadow: none;
+}
+
+/* =========================================
+   CINEMATIC HERO
+========================================= */
+
+.home-page .home-main {
+  width: 88%;
+  max-width: 1600px;
+}
+
+.home-page .home-hero {
+  position: relative;
+  padding: 0 0 30px;
+}
+
+.home-page .home-hero-grid {
+  min-height: calc(100svh - 170px);
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.15fr);
+
+  align-items: center;
+  gap: 30px;
+}
+
+.home-page .home-hero-content {
+  position: relative;
+  max-width: 550px;
+  z-index: 2;
+}
+
+/* =========================================
+   CLEAN TYPOGRAPHY
+========================================= */
+
+.home-page .home-section-label {
+  color: #D4C3A6;
+
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 4px;
+
+  margin-bottom: 24px;
+}
+
+.home-page .home-hero-content h1 {
+  font-size: clamp(42px, 4.5vw, 76px);
+  font-weight: 400;
+  letter-spacing: -2px;
+  line-height: 1.15;
+
+  color: #F5F5F7;
+  margin-bottom: 22px;
+}
+
+.home-page .home-name-shine {
+  background: none;
+  color: #FFFFFF;
+  animation: none;
+}
+
+.home-page .home-hero-content h2 {
+  font-size: clamp(19px, 1.7vw, 28px);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+
+  color: #D0D3DD;
+}
+
+.home-page .home-hero-content h2::after {
+  width: 65px;
+  height: 1px;
+  margin-top: 20px;
+
+  background: #B7A78B;
+  box-shadow: none;
+}
+
+.home-page .home-hero-content p {
+  max-width: 420px;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.9;
+
+  color: #AEB5C4;
+}
+
+/* Smooth text entrance */
+
+.home-page .home-hero-content >
+:is(
+  .home-section-label,
+  h1,
+  h2,
+  p,
+  .home-hero-actions
+) {
+  animation-delay:
+    calc(0.1s + var(--arrival, 0) * 0.1s);
+}
+
+/* =========================================
+   MINIMALIST BUTTONS
+========================================= */
+
+.home-page .home-hero-actions {
+  margin-top: 30px;
+  gap: 14px;
+}
+
+.home-page .home-button {
+  padding: 13px 24px;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+
+  border-radius: 30px;
+}
+
+.home-page .home-button.primary {
+  color: #11131A;
+  background: #F2F2F2;
+
+  border: 1px solid #F2F2F2;
+  box-shadow: none;
+}
+
+.home-page .home-button.secondary {
+  color: #E2E5ED;
+
+  background: transparent;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.25);
+
+  box-shadow: none;
+}
+
+.home-page .home-button:hover {
+  box-shadow:
+    0 0 20px rgba(255, 255, 255, 0.12);
+}
+
+.home-page .home-button.secondary:hover {
+  border-color: #FFFFFF;
+}
+
+/* =========================================
+   PLANET PRESENTATION
+========================================= */
+
+.home-page .home-planet-container {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+
+  overflow: visible;
+  background: transparent;
+}
+
+.home-page .home-planet-container::before {
+  display: none;
+}
+
+/* =========================================
+   SCROLL INDICATOR
+========================================= */
+
+.home-page .home-scroll-button {
+  color: #AEB5C4;
+}
+
+.home-page .home-scroll-button span {
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.home-page :is(a, button):focus-visible {
+  outline: 2px solid #E8C68B;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+  .home-page .home-hero-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .home-page .home-hero-content {
+    max-width: 550px;
+    margin: 50px auto 0;
+    text-align: center;
+  }
+
+  .home-page .home-hero-content p {
+    margin: 0 auto;
+  }
+
+  .home-page .home-hero-content h2::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-page .home-hero-actions {
+    justify-content: center;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+  .home-page .home-navbar {
+    padding: 20px 12px;
+  }
+
+  .home-page .home-nav-links {
+    gap: 22px;
+  }
+
+  .home-page .home-hero-content h1 {
+    font-size: 42px;
+  }
+
+  .home-page .home-section-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .home-page::before {
+    opacity: 0.65;
+    animation: none;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .home-page .home-hero-content > * {
+    animation: none !important;
+  }
+
+  .home-page::before {
+    animation: none !important;
+    opacity: 0.65;
+  }
+
+}
+/* =========================================
+   DRAMATIC CINEMATIC SOLAR FLARE
+========================================= */
+
+.home-page::before {
+  content: "";
+  display: block;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100svh;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+
+    /* Brilliant solar core */
+    radial-gradient(
+      circle at 0% 12%,
+      #FFFFFF 0%,
+      #FFFBE8 1%,
+      #FFE5AC 2%,
+      rgba(255, 190, 85, 0.65) 4%,
+      rgba(255, 145, 45, 0.18) 8%,
+      transparent 20%
+    ),
+
+    /* Expanding solar corona */
+    radial-gradient(
+      ellipse at 0% 12%,
+      rgba(255, 215, 145, 0.35) 0%,
+      rgba(255, 170, 65, 0.12) 15%,
+      transparent 45%
+    ),
+
+    /* Cinematic horizontal lens flare */
+    radial-gradient(
+      ellipse 65% 0.25% at 0% 12%,
+      rgba(255, 250, 220, 0.95),
+      rgba(255, 195, 100, 0.5) 30%,
+      transparent 100%
+    ),
+
+    /* Long diagonal solar rays */
+    conic-gradient(
+      from 0deg at 0% 12%,
+
+      transparent 75deg,
+
+      rgba(255, 220, 150, 0.18) 85deg,
+      transparent 89deg,
+
+      rgba(255, 240, 200, 0.25) 92deg,
+      transparent 97deg,
+
+      rgba(255, 210, 140, 0.14) 108deg,
+      transparent 113deg,
+
+      rgba(255, 225, 175, 0.22) 126deg,
+      transparent 132deg,
+
+      rgba(255, 180, 100, 0.12) 150deg,
+      transparent 158deg,
+
+      transparent 360deg
+    );
+
+  mask-image: radial-gradient(
+    ellipse at 0% 12%,
+    black 5%,
+    black 30%,
+    transparent 85%
+  );
+
+  transform-origin: 0% 12%;
+
+  animation: dramaticSolarFlare
+    14s ease-in-out infinite;
+
+  will-change: opacity, transform;
+}
+
+/* =========================================
+   SOLAR ENERGY BURSTS
+========================================= */
+
+@keyframes dramaticSolarFlare {
+
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+
+  15% {
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+
+  25% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+
+  35% {
+    opacity: 0.45;
+    transform: scale(1.1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+
+  65% {
+    opacity: 0.55;
+    transform: scale(1.15);
+  }
+
+  80% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+
+}
+
+/* Prevent horizontal overflow */
+
+.home-page {
+  overflow-x: clip;
+}
+
+/* Mobile optimisation */
+
+@media (max-width: 600px) {
+
+  .home-page::before {
+    animation: none;
+    opacity: 0.45;
+    transform: none;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .home-page::before {
+    animation: none !important;
+    opacity: 0.45;
+    transform: none;
+  }
+
+}

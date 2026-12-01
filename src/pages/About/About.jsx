@@ -1,7 +1,18 @@
 import Journey from "./journey";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import HomeOpening from "../Home/HomeOpening";
+import AboutPassions from "./AboutPassions";
+import CardConstellation from "../../components/ui/CardConstellation";
+import PageSun from "../../components/galaxy/PageSun";
+import {
+  AboutHighlights,
+  AboutToolkit,
+  AboutValues,
+  AboutFinale,
+} from "./AboutSections";
 import "./About.css";
+import "../Home/HomeOpening.css";
+import "./AboutGrand.css";
 
 const reveal = {
   hidden: {
@@ -21,22 +32,15 @@ function About() {
   return (
     <main className="about-page">
 
-      {/* Navigation Bar */}
-      <header className="about-navbar">
-        <Link to="/home" className="about-logo">
-          ✧ Junniverse
-        </Link>
-
-        <nav>
-          <Link to="/home">Home</Link>
-          <Link to="/about" className="active">About</Link>
-          <Link to="/portfolio">Portfolio</Link>
-          <Link to="/contact">Contact</Link>
-        </nav>
-      </header>
+      {/* The sun in the top-left corner (rises on arrival) */}
+      <PageSun />
 
       {/* Personal Introduction */}
       <section className="about-hero">
+
+        {/* Nebula, aurora and star dust behind the hero
+            (same opening as Home) */}
+        <HomeOpening />
 
         {/* Page Heading */}
         <motion.div
@@ -74,12 +78,16 @@ function About() {
             </div>
 
             <div className="about-portrait">
-              {/* Temporary portrait placeholder */}
-              <div className="portrait-placeholder">
-                <span>J</span>
-                <small>THE CREATOR</small>
-              </div>
+              <img
+                className="portrait-photo"
+                src="/images/about/june-portrait.jpg"
+                alt="Portrait of June"
+              />
             </div>
+
+            {/* Shadow below that shrinks as the portrait rises,
+                so it looks like it's hovering in mid-air */}
+            <div className="portrait-levitation-shadow" aria-hidden="true" />
 
             <div className="portrait-coordinate coordinate-top">
               ✧ JUNNIVERSE / 001
@@ -150,29 +158,36 @@ function About() {
               className="about-info-grid"
               variants={reveal}
             >
-              <div className="about-info-card">
+              <div className="about-info-card has-constellation">
+                <CardConstellation pattern={0} />
                 <span>EDUCATION</span>
                 <h4>Republic Polytechnic</h4>
                 <p>School of Infocomm</p>
               </div>
 
-              <div className="about-info-card">
+              <div className="about-info-card has-constellation">
+                <CardConstellation pattern={1} />
                 <span>SPECIALISATION</span>
                 <h4>Full Stack Development</h4>
                 <p>Software & Technology</p>
               </div>
 
-              <div className="about-info-card">
+              <div className="about-info-card has-constellation">
+                <CardConstellation pattern={2} />
                 <span>LEADERSHIP</span>
-                <h4>Vice President</h4>
-                <p>SOI Club</p>
+                <h4>Teamwork & CCA</h4>
+                <p>Beyond the classroom</p>
               </div>
 
-              <div className="about-info-card">
+              <div className="about-info-card has-constellation">
+                <CardConstellation pattern={0} />
                 <span>LOCATION</span>
                 <h4>Singapore</h4>
                 <p>Earth · Solar System</p>
               </div>
+
+              {/* Clickable passions: poetry, volunteering, K-pop */}
+              <AboutPassions />
             </motion.div>
 
             <motion.div variants={reveal}>
@@ -188,9 +203,20 @@ function About() {
         </div>
       </section>
 
-      {/* Next Section */}
+      {/* Highlights: GPA, projects, RP */}
+      <AboutHighlights />
+
       {/* Interactive Constellation Timeline */}
       <Journey />
+
+      {/* Orbiting toolkit */}
+      <AboutToolkit />
+
+      {/* Values */}
+      <AboutValues />
+
+      {/* Call to action */}
+      <AboutFinale />
 
     </main>
   );

@@ -357,3 +357,90 @@
         right: 15px;
     }
 }
+
+/* =========================================
+   JUNNIVERSE 2.0
+   CELESTIAL DEPARTURE OVERRIDES
+========================================= */
+
+.cinematic-start .loading-intro {
+  animation: celestialTextDeparture
+    600ms ease-in forwards;
+}
+
+.cinematic-blackout {
+  display: none;
+}
+
+.cinematic-start .spaceship-container {
+  animation: celestialShipDeparture
+    1700ms ease-in-out forwards;
+}
+
+.cinematic-start {
+  pointer-events: none;
+}
+
+@keyframes celestialTextDeparture {
+
+  0% {
+    opacity: 1;
+    transform: translateZ(0);
+    filter: blur(0);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translateZ(50px);
+  }
+
+  60% {
+    opacity: 0.6;
+    transform:
+      translateZ(200px)
+      translateY(-35px);
+    filter: blur(3px);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translateZ(450px)
+      translateY(-150px);
+    filter: blur(10px);
+  }
+
+}
+
+@keyframes celestialShipDeparture {
+
+  0% {
+    filter: brightness(1);
+  }
+
+  35% {
+    filter: brightness(1.1);
+  }
+
+  70% {
+    filter:
+      brightness(1.2)
+      saturate(1.15);
+  }
+
+  100% {
+    filter:
+      brightness(1.4)
+      saturate(1.2);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cinematic-start .loading-intro,
+  .cinematic-start .spaceship-container {
+    animation: none !important;
+  }
+
+}

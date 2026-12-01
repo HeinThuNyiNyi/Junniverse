@@ -1,42 +1,56 @@
-
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+
+import CINEMATIC from "../../config/cinematicConfig";
 
 function CinematicCamera({ launched }) {
 
   const flightTime = useRef(0);
 
+  const {
+    initialFov,
+    warpFov,
+    followDistance,
+    shakeIntensity,
+  } = CINEMATIC.camera;
+
   useFrame((state, delta) => {
 
     const camera = state.camera;
     const time = state.clock.elapsedTime;
-    
 
-    // Respect reduced motion settings
-    if (window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches) {
+    // Respect accessibility preferences
+    if (
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    ) {
       return;
     }
 
-    // Find the spaceship inside the 3D scene
-    const spaceship = state.scene.getObjectByName("spaceship");
+    // Locate the spaceship
+    const spaceship =
+      state.scene.getObjectByName("spaceship");
 
-    if (!spaceship) {
-      return;
-    }
+    if (!spaceship) return;
 
-    // Standby camera movement
+    // =====================================
+    // STANDBY — ORIGINAL CAMERA MOVEMENT
+    // =====================================
+
     if (!launched) {
 
       flightTime.current = 0;
 
-      camera.position.x = Math.sin(time * 0.4) * 0.15;
-      camera.position.y = 3;
-      camera.position.z = 18;
+      camera.position.x =
+        Math.sin(time * 0.4) * 0.15;
 
-      camera.fov = 50;
+      camera.position.y = 3;
+      camera.position.z = followDistance;
+
+      camera.fov = initialFov;
+
       camera.updateProjectionMatrix();
 
       camera.lookAt(0, 0, 0);
@@ -48,32 +62,89 @@ function CinematicCamera({ launched }) {
 
     const elapsed = flightTime.current;
 
-    // Maintain a distance behind the spaceship
-    const followDistance = 18;
+    // Universal cinematic timings
+    const ignition =
+      CINEMATIC.timing.ignition / 1000;
 
-    // Gentle vibration during engine ignition
-    const shake = Math.max(0, 0.12 * (1 - elapsed / 3));
+    const hyperspace =
+      CINEMATIC.timing.hyperspace / 1000;
 
-    const shakeX = Math.sin(elapsed * 35) * shake;
-    const shakeY = Math.cos(elapsed * 40) * shake;
+    const breakthrough =
+      CINEMATIC.timing.breakthrough / 1000;
 
-    // Follow the actual spaceship position
-    camera.position.x = spaceship.position.x + shakeX;
+    // =====================================
+    // RAPID WARP ACCELERATION
+    // =====================================
 
-    camera.position.y = spaceship.position.y + 3 + shakeY;
+    const acceleration = THREE.MathUtils.smoothstep(
+      elapsed,
+      ignition,
+      hyperspace
+    );
 
-    camera.position.z = spaceship.position.z + followDistance;
+    // Golden breakthrough progress
+    const arrival = THREE.MathUtils.smoothstep(
+      elapsed,
+      hyperspace,
+      breakthrough
+    );
 
-    // Widen the field of view during acceleration
-    camera.fov = THREE.MathUtils.lerp(
+    // =====================================
+    // CINEMATIC CAMERA SHAKE
+    // =====================================
+
+    const shake =
+      shakeIntensity *
+      Math.max(0, 1 - elapsed / 0.4);
+
+    const shakeX =
+      Math.sin(elapsed * 45) * shake;
+
+    const shakeY =
+      Math.cos(elapsed * 50) * shake;
+
+    // =====================================
+    // DYNAMIC CAMERA FOLLOW
+    // =====================================
+
+    // Pull the camera backwards during acceleration
+    const dynamicDistance =
+      followDistance +
+      acceleration * 6 +
+      arrival * 8;
+
+    camera.position.x =
+      spaceship.position.x + shakeX;
+
+    camera.position.y =
+      spaceship.position.y +
+      3 -
+      acceleration * 1.5 +
+      shakeY;
+
+    camera.position.z =
+      spaceship.position.z + dynamicDistance;
+
+    // =====================================
+    // WIDE-ANGLE TIME-TRAVEL EFFECT
+    // =====================================
+
+    const targetFov = THREE.MathUtils.lerp(
+      initialFov,
+      warpFov,
+      acceleration
+    );
+
+    camera.fov = THREE.MathUtils.damp(
       camera.fov,
-      62,
-      Math.min(delta * 2, 1)
+      targetFov,
+      10,
+      delta
     );
 
     camera.updateProjectionMatrix();
 
-    // Keep the camera focused on the spaceship
+    // Keep the spaceship in focus
     camera.lookAt(
       spaceship.position.x,
       spaceship.position.y,

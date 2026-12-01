@@ -1,0 +1,201 @@
+/* =========================================
+   NIGHT SKY
+   When <html data-sky="night">, the corner sun on every page
+   becomes a full moon (public/images/sky/moon.svg) with a soft
+   silver-blue glow. Same element, only its picture and animation
+   change, so it costs nothing extra.
+   The ":root[data-sky]" prefix makes these win over page styles.
+========================================= */
+
+:root[data-sky="night"] {
+  /* Where the moon sits: below the logo, clear of the navbar */
+  --moon-x: clamp(60px, 6vw, 110px);
+  --moon-y: calc(var(--site-navbar-height, 90px) + 80px);
+  --moon-size: 104px;
+}
+
+/* Phones: a smaller moon tucked into the top-left corner beside
+   the logo, so it never covers the page heading */
+@media (max-width: 768px) {
+  :root[data-sky="night"] {
+    --moon-x: 32px;
+    --moon-y: 44px;
+    --moon-size: 56px;
+  }
+}
+
+:root[data-sky="night"] .page-sun,
+:root[data-sky="night"] .home-page::before {
+  background:
+    /* Bloom: moonlight spilling over the edge of the disc,
+       like a bright moon seen through a camera */
+    radial-gradient(
+      circle at var(--moon-x) var(--moon-y),
+      transparent calc(var(--moon-size) / 2 - 14px),
+      rgba(240, 244, 255, 0.35) calc(var(--moon-size) / 2 - 1px),
+      rgba(225, 233, 255, 0.28) calc(var(--moon-size) / 2 + 4px),
+      transparent calc(var(--moon-size) / 2 + 22px)
+    ),
+
+    /* The moon itself */
+    url("/images/sky/moon.svg")
+      calc(var(--moon-x) - var(--moon-size) / 2)
+      calc(var(--moon-y) - var(--moon-size) / 2)
+      / var(--moon-size) var(--moon-size)
+      no-repeat,
+
+    /* Lunar corona */
+    radial-gradient(
+      circle at var(--moon-x) var(--moon-y),
+      rgba(235, 240, 255, 0.75) calc(var(--moon-size) / 2),
+      rgba(190, 208, 255, 0.32) calc(var(--moon-size) / 2 + 22px),
+      rgba(150, 178, 250, 0.14) calc(var(--moon-size) / 2 + 80px),
+      rgba(120, 150, 240, 0.05) calc(var(--moon-size) / 2 + 180px),
+      transparent calc(var(--moon-size) / 2 + 340px)
+    ),
+
+    /* Horizontal lens flare (cool silver, like the sun's warm one) */
+    radial-gradient(
+      ellipse 55% 0.22% at var(--moon-x) var(--moon-y),
+      rgba(235, 242, 255, 0.85),
+      rgba(165, 195, 255, 0.4) 30%,
+      transparent 100%
+    ),
+
+    /* Long diagonal moonbeams */
+    conic-gradient(
+      from 0deg at var(--moon-x) var(--moon-y),
+      transparent 78deg,
+      rgba(200, 218, 255, 0.1) 86deg,
+      transparent 90deg,
+      rgba(220, 232, 255, 0.14) 94deg,
+      transparent 99deg,
+      rgba(190, 210, 255, 0.08) 110deg,
+      transparent 115deg,
+      rgba(205, 222, 255, 0.12) 128deg,
+      transparent 134deg,
+      rgba(170, 195, 255, 0.07) 150deg,
+      transparent 158deg,
+      transparent 360deg
+    ),
+
+    /* Wide moonlight washing the sky */
+    radial-gradient(
+      ellipse at var(--moon-x) var(--moon-y),
+      rgba(160, 185, 250, 0.16) 0%,
+      rgba(110, 140, 230, 0.05) 25%,
+      transparent 50%
+    );
+
+  /* Fades the light out across the screen, like the sun's */
+  mask-image: radial-gradient(
+    ellipse at var(--moon-x) var(--moon-y),
+    black 10%,
+    black 32%,
+    transparent 88%
+  );
+  transform-origin: var(--moon-x) var(--moon-y);
+}
+
+/* Moonrise, then a slow, calm breathing glow */
+
+:root[data-sky="night"] .page-sun {
+  animation:
+    moonrise 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    moonGlow 12s ease-in-out 1.8s infinite;
+}
+
+:root[data-sky="night"] .home-page::before {
+  animation:
+    moonrise 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--opening-delay, 0s) both,
+    moonGlow 12s ease-in-out calc(var(--opening-delay, 0s) + 1.8s) infinite;
+}
+
+@keyframes moonrise {
+  0% { opacity: 0; transform: translateY(70px) scale(0.92); }
+  100% { opacity: 0.95; transform: translateY(0) scale(1); }
+}
+
+/* Like the sun's flare, but calmer: the moonlight swells and settles */
+@keyframes moonGlow {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  25% { opacity: 1; transform: scale(1.03); }
+  45% { opacity: 0.8; transform: scale(1.01); }
+  70% { opacity: 1; transform: scale(1.04); }
+}
+
+/* Home's one-off light sweep turns cool and silver at night */
+:root[data-sky="night"] .opening-light-sweep {
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(200, 215, 255, 0) 30%,
+    rgba(200, 215, 255, 0.1) 50%,
+    rgba(200, 215, 255, 0) 70%,
+    transparent 100%
+  );
+}
+
+/* =========================================
+   SWITCHING (set by skyMode.js)
+   1. "out": the current sun or moon sinks and fades
+   2. the sky flips, and the new one rises with its own animation
+   A twilight veil washes over the screen meanwhile.
+========================================= */
+
+:root[data-sky-changing="out"] .page-sun,
+:root[data-sky-changing="out"] .home-page::before {
+  animation: skySet 0.65s cubic-bezier(0.5, 0, 0.75, 0) forwards !important;
+}
+
+@keyframes skySet {
+  from { opacity: 0.6; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(80px) scale(0.9); }
+}
+
+.sky-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  animation: skyVeil 1.6s ease-in-out forwards;
+}
+
+/* Dusk: deep indigo settling in from the corner */
+.sky-veil.to-night {
+  background: radial-gradient(
+    ellipse at 8% 18%,
+    rgba(70, 90, 170, 0.35) 0%,
+    rgba(12, 16, 45, 0.45) 45%,
+    rgba(5, 8, 25, 0.3) 100%
+  );
+}
+
+/* Dawn: warm golden light spilling from the corner */
+.sky-veil.to-day {
+  background: radial-gradient(
+    ellipse at 4% 12%,
+    rgba(255, 214, 150, 0.4) 0%,
+    rgba(255, 160, 90, 0.14) 35%,
+    transparent 75%
+  );
+}
+
+@keyframes skyVeil {
+  0% { opacity: 0; }
+  40% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-sky="night"] .page-sun,
+  :root[data-sky="night"] .home-page::before {
+    animation: none !important;
+    opacity: 0.95;
+  }
+
+  .sky-veil {
+    display: none;
+  }
+}

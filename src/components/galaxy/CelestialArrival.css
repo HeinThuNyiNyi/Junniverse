@@ -1,0 +1,195 @@
+/* =========================================
+   JUNNIVERSE 2.0
+   CELESTIAL HOME ARRIVAL
+========================================= */
+
+.celestial-arrival {
+  position: fixed;
+  inset: 0;
+
+  z-index: 10001;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  /* Own GPU layer, so the fade keeps going even if the page is busy */
+  will-change: opacity;
+
+  animation:
+    celestialArrivalReveal
+    var(--arrival-duration)
+    ease-out forwards;
+}
+
+/* Solid golden light carried over from the breakthrough
+   (fades with opacity, which the GPU can animate on its own) */
+
+.celestial-arrival::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff0c2;
+
+  animation:
+    celestialArrivalWhiteout
+    var(--arrival-duration)
+    ease-out forwards;
+}
+
+/* Golden atmospheric lighting */
+
+.arrival-atmosphere {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at 20% 25%,
+    #fff8e5 0%,
+    rgba(255, 225, 160, 0.85) 15%,
+    rgba(245, 199, 107, 0.4) 35%,
+    transparent 75%
+  );
+}
+
+/* Radiating sunlight */
+
+.arrival-rays {
+  position: absolute;
+
+  top: 25%;
+  left: 20%;
+
+  width: 220vmax;
+  height: 220vmax;
+
+  /* Soft gradient stops replace the old blur filter */
+  background: repeating-conic-gradient(
+    from 15deg,
+    transparent 0deg,
+    rgba(255, 225, 160, 0.12) 3deg,
+    rgba(255, 225, 160, 0.3) 6deg,
+    rgba(255, 225, 160, 0.12) 9deg,
+    transparent 12deg,
+    transparent 24deg
+  );
+
+  transform: translate(-50%, -50%);
+  will-change: transform;
+
+  animation:
+    arrivalRayMovement
+    var(--arrival-duration)
+    ease-out forwards;
+}
+
+/* Horizontal cinematic lens flare */
+
+.arrival-flare {
+  position: absolute;
+
+  top: 25%;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #fff0c2,
+    rgba(245, 199, 107, 0.4),
+    transparent
+  );
+
+  box-shadow:
+    0 0 30px #f5c76b,
+    0 0 70px #ffb84d;
+}
+
+/* Solar glow */
+
+.arrival-solar-glow {
+  position: absolute;
+
+  top: 25%;
+  left: 20%;
+
+  width: 350px;
+  height: 350px;
+
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    circle,
+    #fff8e5,
+    rgba(255, 225, 160, 0.5),
+    transparent 70%
+  );
+}
+
+/* =========================================
+   ARRIVAL ANIMATIONS
+========================================= */
+
+@keyframes celestialArrivalReveal {
+
+  0% {
+    opacity: 1;
+  }
+
+  30% {
+    opacity: 0.8;
+  }
+
+  65% {
+    opacity: 0.35;
+  }
+
+  100% {
+    opacity: 0;
+  }
+
+}
+
+@keyframes celestialArrivalWhiteout {
+
+  0% {
+    opacity: 1;
+  }
+
+  30%,
+  100% {
+    opacity: 0;
+  }
+
+}
+
+@keyframes arrivalRayMovement {
+
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg)
+      scale(1.3);
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(12deg)
+      scale(1);
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .celestial-arrival {
+    display: none;
+  }
+
+}

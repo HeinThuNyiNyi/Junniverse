@@ -1,0 +1,99 @@
+/* =========================================
+   PAGE SUN (same look as Home's)
+   Spans the full screen width and reaches up
+   behind the transparent navbar
+========================================= */
+
+.page-sun {
+  position: absolute;
+  top: calc(-1 * var(--site-navbar-height, 0px));
+  left: calc(50% - 50vw);
+  z-index: -1;
+
+  width: 100vw;
+  height: 100svh;
+  pointer-events: none;
+
+  background:
+    /* Brilliant solar core */
+    radial-gradient(
+      circle at 0% 12%,
+      #FFFFFF 0%,
+      #FFFBE8 1%,
+      #FFE5AC 2%,
+      rgba(255, 190, 85, 0.65) 4%,
+      rgba(255, 145, 45, 0.18) 8%,
+      transparent 20%
+    ),
+
+    /* Solar corona */
+    radial-gradient(
+      ellipse at 0% 12%,
+      rgba(255, 215, 145, 0.35) 0%,
+      rgba(255, 170, 65, 0.12) 15%,
+      transparent 45%
+    ),
+
+    /* Horizontal lens flare */
+    radial-gradient(
+      ellipse 65% 0.25% at 0% 12%,
+      rgba(255, 250, 220, 0.95),
+      rgba(255, 195, 100, 0.5) 30%,
+      transparent 100%
+    ),
+
+    /* Long diagonal rays */
+    conic-gradient(
+      from 0deg at 0% 12%,
+      transparent 75deg,
+      rgba(255, 220, 150, 0.18) 85deg,
+      transparent 89deg,
+      rgba(255, 240, 200, 0.25) 92deg,
+      transparent 97deg,
+      rgba(255, 210, 140, 0.14) 108deg,
+      transparent 113deg,
+      rgba(255, 225, 175, 0.22) 126deg,
+      transparent 132deg,
+      rgba(255, 180, 100, 0.12) 150deg,
+      transparent 158deg,
+      transparent 360deg
+    );
+
+  mask-image: radial-gradient(
+    ellipse at 0% 12%,
+    black 5%,
+    black 30%,
+    transparent 85%
+  );
+
+  transform-origin: 0% 12%;
+  will-change: opacity, transform;
+
+  /* Sunrise first, then the gentle flicker */
+  animation:
+    pageSunrise 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    pageSolarFlare 14s ease-in-out 2.6s infinite;
+}
+
+@keyframes pageSunrise {
+  0% { opacity: 0; transform: scale(0.2); }
+  45% { opacity: 1; transform: scale(1.6); }
+  100% { opacity: 0.3; transform: scale(1); }
+}
+
+@keyframes pageSolarFlare {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  15% { opacity: 0.4; transform: scale(1.05); }
+  25% { opacity: 0.95; transform: scale(1.25); }
+  35% { opacity: 0.45; transform: scale(1.1); }
+  50% { opacity: 1; transform: scale(1.4); }
+  65% { opacity: 0.55; transform: scale(1.15); }
+  80% { opacity: 0.25; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-sun {
+    animation: none;
+    opacity: 0.45;
+  }
+}

@@ -1,0 +1,70 @@
+/* =========================================
+   JUNNIVERSE
+   FADE THROUGH DEEP SPACE
+   Only opacity is animated, so the graphics card runs
+   these fades on its own, even if the page is busy.
+========================================= */
+
+.deep-space-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+
+  /* Deep navy with a faint glow in the centre */
+  background:
+    radial-gradient(
+      ellipse at center,
+      #0d1328 0%,
+      #070a15 70%
+    );
+
+  will-change: opacity;
+}
+
+/* Leaving the Welcome page: space darkens */
+
+.deep-space-departure {
+  opacity: 0;
+
+  animation:
+    deepSpaceDarken
+    var(--fade-duration)
+    ease-in
+    var(--fade-delay)
+    forwards;
+}
+
+/* Arriving on Home: stay dark while Home gets ready,
+   then the darkness lifts */
+
+.deep-space-arrival {
+  opacity: 1;
+
+  animation:
+    deepSpaceLift
+    var(--fade-duration)
+    cubic-bezier(0.4, 0, 0.2, 1)
+    var(--fade-delay)
+    forwards;
+}
+
+@keyframes deepSpaceDarken {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes deepSpaceLift {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .deep-space-fade {
+    display: none;
+  }
+}

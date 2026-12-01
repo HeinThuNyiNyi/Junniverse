@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- Lit from the upper left, darker towards the edge -->
+    <radialGradient id="surface" cx="0.42" cy="0.38" r="0.62">
+      <stop offset="0" stop-color="#FBF9F4"/>
+      <stop offset="0.55" stop-color="#EBE8E1"/>
+      <stop offset="0.85" stop-color="#D2CEC7"/>
+      <stop offset="1" stop-color="#B3B0AA"/>
+    </radialGradient>
+    <radialGradient id="limb" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.7" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1A1D2A" stop-opacity="0.35"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="250"/></clipPath>
+
+    <!-- Large soft mottling -->
+    <filter id="mottle" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="7"/>
+      <feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.34  0 0 0 0 0.33  0 0 0 -1.6 1.05"/>
+    </filter>
+    <!-- Fine regolith grain -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="3"/>
+      <feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.3  0 0 0 0 0.3  0 0 0 0.9 -0.42"/>
+    </filter>
+    <!-- Ragged, natural edges for the seas -->
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="55" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="5"/>
+    </filter>
+    <filter id="softer" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#disc)">
+    <circle cx="256" cy="256" r="250" fill="url(#surface)"/>
+
+    <!-- Maria: the dark "seas" of the near side -->
+    <g fill="#86837E" opacity="0.42" filter="url(#soft)">
+      <path d="M150 120 C200 95 250 110 262 150 C272 190 240 215 200 212 C160 210 128 185 130 155 Z"/>
+      <path d="M285 135 C315 120 345 130 350 158 C355 185 330 200 305 195 C282 190 270 160 285 135 Z"/>
+      <path d="M310 205 C345 195 380 215 378 250 C376 285 345 295 318 282 C295 270 290 225 310 205 Z"/>
+      <path d="M85 190 C120 175 150 205 150 250 C150 300 130 345 105 350 C75 352 60 300 62 260 C64 225 70 200 85 190 Z"/>
+      <path d="M165 255 C195 245 225 262 222 290 C218 318 190 325 170 312 C150 298 145 265 165 255 Z"/>
+      <path d="M200 205 C240 200 290 190 315 215 C300 240 250 250 215 245 Z"/>
+      <path d="M100 320 C130 330 160 320 170 300 C150 360 120 380 100 370 Z"/>
+      <path d="M380 160 C400 150 418 165 415 185 C412 202 395 205 385 195 C375 185 372 170 380 160 Z"/>
+    </g>
+    <rect width="512" height="512" filter="url(#mottle)" opacity="0.6"/>
+    <rect width="512" height="512" filter="url(#grain)" opacity="0.5"/>
+
+    <!-- A few soft craters, Tycho with faint rays near the bottom -->
+    <g filter="url(#softer)">
+      <circle cx="250" cy="420" r="8" fill="#F7F5F0" opacity="0.75"/>
+      <circle cx="170" cy="320" r="6" fill="#F1EEE7" opacity="0.7"/>
+      <circle cx="330" cy="330" r="5" fill="#F1EEE7" opacity="0.6"/>
+      <circle cx="360" cy="420" r="7" fill="#8F8C87" opacity="0.35"/>
+    </g>
+    <g stroke="#F4F1EA" stroke-width="3" opacity="0.18" filter="url(#softer)">
+      <path d="M250 420 L190 300 M250 420 L330 290 M250 420 L120 440 M250 420 L380 470 M250 420 L262 250"/>
+    </g>
+
+    <circle cx="256" cy="256" r="250" fill="url(#limb)"/>
+  </g>
+</svg>

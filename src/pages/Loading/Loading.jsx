@@ -1,5 +1,10 @@
+import {
+  Suspense,
+  useCallback,
+  useState,
+  useEffect,
+} from "react";
 
-import { Suspense, useCallback, useState, useEffect } from "react";
 import { Canvas } from "@react-three/fiber";
 import { useNavigate } from "react-router-dom";
 import { ChevronsRight } from "lucide-react";
@@ -7,11 +12,16 @@ import { ChevronsRight } from "lucide-react";
 import Spaceship from "../../components/galaxy/Spaceship";
 import Hyperspace from "../../components/galaxy/Hyperspace";
 import CinematicCamera from "../../components/galaxy/CinematicCamera";
-import CinematicAudio from "../../components/galaxy/CinematicAudio";
+import { DeepSpaceDeparture } from "../../components/galaxy/DeepSpaceTransition";
+import { prepareSaturnSurface } from "../../components/galaxy/saturnSurface";
+
+import CINEMATIC from "../../config/cinematicConfig";
 
 import "./Loading.css";
 
+// Detect when the 3D scene is ready
 function SceneReady({ onReady }) {
+
   useEffect(() => {
     onReady();
   }, [onReady]);
@@ -19,53 +29,88 @@ function SceneReady({ onReady }) {
   return null;
 }
 
-function Loading() {
+function Loading({ onLaunch, onArrival }) {
 
   const navigate = useNavigate();
 
-  // Check whether the spaceship is loaded
   const [ready, setReady] = useState(false);
-
-  // Check whether the user has launched the spaceship
   const [launched, setLaunched] = useState(false);
 
   const handleReady = useCallback(() => {
     setReady(true);
   }, []);
 
-  // Launch the spaceship when the button is clicked
-  function handleLaunch() {
-
-    // Skip animation for users who prefer reduced motion
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      navigate("/home", { replace: true });
-      return;
-    }
-
-    setLaunched(true);
-  }
-
-  // Navigate to Home after the cinematic blackout
+  // Prepare Home while the visitor reads the Welcome screen,
+  // so the arrival doesn't freeze
   useEffect(() => {
 
-    if (!launched) {
+    import("../Home/Home");
+
+    prepareSaturnSurface();
+
+  }, []);
+
+  // Begin the cinematic journey
+  function handleLaunch() {
+
+    if (launched) return;
+
+    // Respect reduced motion preferences
+    if (
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    ) {
+
+      onArrival?.();
+
+      navigate("/home", { replace: true });
+
       return;
     }
+
+    // Start visual effects
+    setLaunched(true);
+
+    // Start universal audio effects
+    onLaunch?.();
+
+  }
+
+  // Skip the cinematic introduction
+  function handleSkip() {
+
+    onArrival?.();
+
+    navigate("/home", { replace: true });
+
+  }
+
+  // Navigate after the golden breakthrough
+  useEffect(() => {
+
+    if (!launched) return;
 
     const transitionTimer = setTimeout(() => {
 
-      navigate("/home", { replace: true });
+      // Resume continuous space ambience
+      onArrival?.();
 
-    }, 8500);
+      navigate("/home", {
+        replace: true,
+        state: {
+          celestialArrival: true,
+        },
+      });
 
-    // Clear the timer when leaving the loading page
+    }, CINEMATIC.timing.breakthrough);
+
     return () => clearTimeout(transitionTimer);
 
-  }, [launched, navigate]);
+  }, [launched, navigate, onArrival]);
 
   return (
+
     <div
       className={`loading-page
         ${ready ? "scene-ready" : ""}
@@ -73,7 +118,8 @@ function Loading() {
       `}
     >
 
-      {/* Welcome message */}
+      {/* Welcome introduction */}
+
       <div className="loading-intro">
 
         <span className="loading-label">
@@ -86,18 +132,18 @@ function Loading() {
 
       </div>
 
-      {/* 3D spaceship and cinematic environment */}
+      {/* Cinematic spaceship scene */}
+
       <div className="spaceship-container">
 
         <Canvas
           camera={{
             position: [0, 3, 18],
-            fov: 50,
+            fov: CINEMATIC.camera.initialFov,
           }}
           dpr={[1, 1.5]}
         >
 
-          {/* Scene lighting */}
           <ambientLight intensity={0.4} />
 
           <directionalLight
@@ -118,18 +164,25 @@ function Loading() {
             intensity={25}
           />
 
+          {/* Golden lighting during launch
+              (always present, just switched off until launch —
+              adding a light mid-scene makes every material rebuild) */}
+
+          <pointLight
+            position={[0, 5, 8]}
+            color="#F5C76B"
+            intensity={launched ? 35 : 0}
+            distance={50}
+          />
+
           <Suspense fallback={null}>
 
-            {/* Animated spacecraft */}
             <Spaceship launched={launched} />
 
-            {/* Hyperspace star trails */}
             <Hyperspace launched={launched} />
 
-            {/* Cinematic camera tracking */}
             <CinematicCamera launched={launched} />
 
-            {/* Detect when the scene is ready */}
             <SceneReady onReady={handleReady} />
 
           </Suspense>
@@ -138,8 +191,10 @@ function Loading() {
 
       </div>
 
-      {/* Launch controls */}
+      {/* Begin Adventure button */}
+
       {ready && !launched && (
+
         <div className="launch-controls">
 
           <span className="launch-status">
@@ -151,26 +206,30 @@ function Loading() {
             onClick={handleLaunch}
             type="button"
           >
+
             Begin Adventure
+
             <span>→</span>
+
           </button>
 
         </div>
+
       )}
 
-      {/* Cinematic borders */}
+      {/* Cinematic framing */}
+
       <div className="cinematic-bar cinematic-bar-top" />
 
       <div className="cinematic-bar cinematic-bar-bottom" />
 
-      {/* Cinematic sound effects and audio controls */}
-      <CinematicAudio launched={launched} />
+      {/* Skip introduction */}
 
-      {/* Skip cinematic introduction */}
       {!launched && (
+
         <button
           className="skip-intro-button"
-          onClick={() => navigate("/home", { replace: true })}
+          onClick={handleSkip}
           type="button"
         >
 
@@ -179,12 +238,15 @@ function Loading() {
           <ChevronsRight size={18} />
 
         </button>
+
       )}
 
-      {/* Cinematic blackout transition */}
-      <div className="cinematic-blackout" />
+      {/* Fade through deep space */}
+
+      <DeepSpaceDeparture launched={launched} />
 
     </div>
+
   );
 }
 

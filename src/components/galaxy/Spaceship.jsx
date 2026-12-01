@@ -4,18 +4,16 @@ import { useThree, useFrame } from "@react-three/fiber";
 import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
 import { useMemo, useRef } from "react";
 
+import CINEMATIC from "../../config/cinematicConfig";
+
 function Spaceship({ launched = false }) {
 
-  // Reference to the spaceship
   const spaceshipRef = useRef(null);
-
-  // Track the flight duration
   const flightTime = useRef(0);
 
-  // Get the Three.js renderer
   const { gl } = useThree();
 
-  // Set up the texture decoder
+  // Configure the existing texture decoder
   const ktx2Loader = useMemo(() => {
     const loader = new KTX2Loader();
 
@@ -25,7 +23,7 @@ function Spaceship({ launched = false }) {
     return loader;
   }, [gl]);
 
-  // Load the spaceship model
+  // Preserve our original spaceship model
   const spaceship = useGLTF(
     "/models/spaceship.glb",
     true,
@@ -35,114 +33,139 @@ function Spaceship({ launched = false }) {
     }
   );
 
-  // Animate the spaceship every frame
+  // Retrieve universal cinematic timings
+  const ignition = CINEMATIC.timing.ignition / 1000;
+  const breakthrough = CINEMATIC.timing.breakthrough / 1000;
+
+  // Retrieve flight settings
+  const { distance, acceleration, climb } = CINEMATIC.flight;
+
   useFrame((state, delta) => {
 
-    if (!spaceshipRef.current) {
+    if (!spaceshipRef.current) return;
+
+    // Respect accessibility preferences
+    if (
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    ) {
       return;
     }
 
-    // Disable flight animation for reduced motion
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    // Keep the spaceship floating before launch
-    if (!launched) {
-        const idleTime = state.clock.elapsedTime;
-        const ship = spaceshipRef.current;
-
-        // Reset the flight timer
-        flightTime.current = 0;
-
-        // Keep the spaceship in its starting position
-        ship.position.z = 0;
-        ship.position.y = Math.sin(idleTime * 1.5) * 0.12;
-        ship.position.x = Math.sin(idleTime * 0.8) * 0.08;
-
-        // Gentle floating rotation
-        ship.rotation.z = Math.sin(idleTime) * 0.02;
-
-        return;
-    }
-
-// Start the flight timer after the user clicks
-flightTime.current += delta;
-
-    const time = flightTime.current;
     const ship = spaceshipRef.current;
 
-    // Phase 1: Engine ignition (0 - 2 seconds)
-    if (time < 2) {
+    // =====================================
+    // STANDBY — PRESERVE ORIGINAL ANIMATION
+    // =====================================
 
-      ship.position.y = Math.sin(time * 4) * 0.08;
-      ship.position.x = Math.sin(time * 20) * 0.015;
+    if (!launched) {
 
-      ship.rotation.z = Math.sin(time * 2) * 0.015;
+      const idleTime = state.clock.elapsedTime;
+
+      flightTime.current = 0;
+
+      ship.position.z = 0;
+
+      ship.position.y =
+        Math.sin(idleTime * 1.5) * 0.12;
+
+      ship.position.x =
+        Math.sin(idleTime * 0.8) * 0.08;
+
+      ship.rotation.z =
+        Math.sin(idleTime) * 0.02;
+
+      return;
     }
 
-    // Phase 2: Spaceship departure (2 - 4 seconds)
-    else if (time < 4) {
+    flightTime.current += delta;
 
-      const progress = (time - 2) / 2;
+    const time = flightTime.current;
 
-      ship.position.z = -(progress * progress * 8);
-      ship.position.y = progress * 0.5;
-      ship.position.x = 0;
+    // =====================================
+    // ENGINE IGNITION
+    // Ship rumbles in place before take-off
+    // =====================================
 
-      ship.rotation.z = Math.sin(time * 2) * 0.03;
+    if (time < ignition) {
+
+      ship.position.z = 0;
+
+      ship.position.y =
+        Math.sin(time * 35) * 0.05;
+
+      ship.position.x =
+        Math.sin(time * 45) * 0.025;
+
+      ship.rotation.z =
+        Math.sin(time * 25) * 0.015;
     }
 
-    // Phase 3: Hyperspace acceleration (4 - 6 seconds)
-    else if (time < 6) {
+    // =====================================
+    // CONTINUOUS FLIGHT
+    // One smooth curve from ignition to the
+    // breakthrough: starts gently, keeps
+    // speeding up, fastest at the end
+    // =====================================
 
-      const progress = (time - 4) / 2;
-
-      ship.position.z = -8 - (progress * 32);
-      ship.position.y = 0.5 + progress * 1.5;
-      ship.rotation.z = 0;
-    }
-
-    // Phase 4: Fly into the distance
     else {
 
-      ship.position.z = -40 - Math.min(
-        (time - 6) * 25,
-        100
+      const progress = Math.min(
+        (time - ignition) /
+        (breakthrough - ignition),
+        1
       );
 
-      ship.position.y = 2;
+      ship.position.z =
+        -distance * Math.pow(progress, acceleration);
+
+      // Gentle climb that eases in and out
+      ship.position.y =
+        climb * progress * progress * (3 - 2 * progress);
+
+      ship.position.x = 0;
+
+      // Slight bank during the flight
+      ship.rotation.z =
+        Math.sin(progress * Math.PI) * 0.04;
     }
 
   });
 
+  return (
 
-return (
-  <group ref={spaceshipRef} name="spaceship">
+    <group ref={spaceshipRef} name="spaceship">
 
-    {/* Spaceship model */}
-    <Center>
-      <primitive
-        object={spaceship.scene}
-        scale={0.85}
-        rotation={[0, Math.PI, 0]}
+      {/* Original 3D spaceship model */}
+
+      <Center>
+
+        <primitive
+          object={spaceship.scene}
+          scale={0.85}
+          rotation={[0, Math.PI, 0]}
+        />
+
+      </Center>
+
+      {/* Left engine exhaust */}
+
+      <EngineExhaust
+        position={[-0.55, -0.35, 2]}
+        launched={launched}
       />
-    </Center>
 
-    {/* Left engine exhaust */}
-    <EngineExhaust
-      position={[-0.55, -0.35, 2]}
-      launched={launched}
-    />
+      {/* Right engine exhaust */}
 
-    {/* Right engine exhaust */}
-    <EngineExhaust
-      position={[0.55, -0.35, 2]}
-      launched={launched}
-    />
+      <EngineExhaust
+        position={[0.55, -0.35, 2]}
+        launched={launched}
+      />
 
-  </group>
-);
+    </group>
+
+  );
 }
 
 export default Spaceship;

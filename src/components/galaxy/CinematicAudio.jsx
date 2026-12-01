@@ -1,91 +1,174 @@
-
 import { useRef, useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Volume2, VolumeX } from "lucide-react";
+
+import CINEMATIC from "../../config/cinematicConfig";
+import { createCosmicMusic } from "./cosmicMusic";
 import "./CinematicAudio.css";
 
-function CinematicAudio({ launched }) {
+function CinematicAudio({ launched = false }) {
 
-  const [muted, setMuted] = useState(true);
+  const location = useLocation();
+
+  const [muted, setMuted] = useState(() => {
+    return localStorage.getItem("junniverse-sound") !== "on";
+  });
 
   const ambienceRef = useRef(null);
   const ignitionRef = useRef(null);
   const hyperspaceRef = useRef(null);
   const transitionRef = useRef(null);
 
-  // Set audio volume
+  const isLoadingPage = location.pathname === "/";
+
+  // Generated cosmic music for every page after the Welcome page
+  const [music] = useState(() =>
+    createCosmicMusic(CINEMATIC.audio.musicVolume)
+  );
+
+  // Safely play an audio track
+  function playTrack(track, restart = false) {
+
+    if (!track) return;
+
+    if (restart) {
+      track.currentTime = 0;
+    }
+
+    track.play().catch(() => {
+      // Browser may require user interaction
+    });
+  }
+
+  // Configure audio volumes
   useEffect(() => {
 
-    ambienceRef.current.volume = 0.25;
-    ignitionRef.current.volume = 0.65;
-    hyperspaceRef.current.volume = 0.50;
-    transitionRef.current.volume = 0.55;
+    ambienceRef.current.volume =
+      CINEMATIC.audio.ambienceVolume;
+
+    ignitionRef.current.volume =
+      CINEMATIC.audio.ignitionVolume;
+
+    hyperspaceRef.current.volume =
+      CINEMATIC.audio.hyperspaceVolume;
+
+    transitionRef.current.volume =
+      CINEMATIC.audio.arrivalVolume;
 
   }, []);
 
-  // Control mute and unmute
+  // Enable or disable sound
   function toggleAudio() {
 
     const nextMuted = !muted;
 
     setMuted(nextMuted);
 
+    localStorage.setItem(
+      "junniverse-sound",
+      nextMuted ? "off" : "on"
+    );
+
     const tracks = [
       ambienceRef.current,
       ignitionRef.current,
       hyperspaceRef.current,
-      transitionRef.current
+      transitionRef.current,
     ];
 
     tracks.forEach((track) => {
+
+      if (!track) return;
+
       track.muted = nextMuted;
+
+      if (nextMuted) {
+        track.pause();
+      }
+
     });
 
-    if (!nextMuted && !launched) {
-
-      ambienceRef.current.play().catch(() => {});
-
-    } else if (nextMuted) {
-
-      ambienceRef.current.pause();
-
+    if (nextMuted) {
+      music.stop();
+    } else if (!launched) {
+      // Start right inside the click, so the browser allows it
+      if (isLoadingPage) {
+        playTrack(ambienceRef.current);
+      } else {
+        music.play();
+      }
     }
+
   }
 
-  // Synchronise sounds with cinematic launch
+  // Background sound: deep-space hum on the Welcome page,
+  // cosmic music everywhere else, nothing during the launch
   useEffect(() => {
 
-    if (!launched || muted) {
-      return;
+    const ambience = ambienceRef.current;
+
+    if (!ambience) return;
+
+    if (muted || launched) {
+      ambience.pause();
+      music.stop();
+    } else if (isLoadingPage) {
+      music.stop();
+      playTrack(ambience);
+    } else {
+      ambience.pause();
+      music.play();
     }
 
-    const ambience = ambienceRef.current;
+  }, [muted, launched, isLoadingPage, music]);
+
+  // Browsers keep generated sound paused until the visitor
+  // clicks somewhere, so wake the music on the first click
+  useEffect(() => {
+
+    function wake() {
+      music.resume();
+    }
+
+    window.addEventListener("pointerdown", wake);
+
+    return () => {
+      window.removeEventListener("pointerdown", wake);
+      music.stop();
+    };
+
+  }, [music]);
+
+  // Synchronise cinematic launch sounds
+  useEffect(() => {
+
+    if (!launched || muted) return;
+
     const ignition = ignitionRef.current;
     const hyperspace = hyperspaceRef.current;
     const transition = transitionRef.current;
 
-    ambience.pause();
-
     // Engine ignition
-    ignition.currentTime = 0;
-    ignition.play().catch(() => {});
+    playTrack(ignition, true);
 
-    // Hyperspace acceleration after 2 seconds
+    // Rapid hyperspace acceleration
     const hyperspaceTimer = setTimeout(() => {
 
-      hyperspace.currentTime = 0;
-      hyperspace.play().catch(() => {});
+      ignition.pause();
 
-    }, 2000);
+      playTrack(hyperspace, true);
 
-    // Final cinematic transition after 5 seconds
+    }, CINEMATIC.audio.hyperspaceDelay);
+
+    // Golden celestial breakthrough
     const transitionTimer = setTimeout(() => {
 
-      transition.currentTime = 0;
-      transition.play().catch(() => {});
+      hyperspace.pause();
 
-    }, 5000);
+      playTrack(transition, true);
 
-    // Stop audio when leaving the loading page
+    }, CINEMATIC.audio.arrivalDelay);
+
     return () => {
 
       clearTimeout(hyperspaceTimer);
@@ -93,14 +176,18 @@ function CinematicAudio({ launched }) {
 
       ignition.pause();
       hyperspace.pause();
-      transition.pause();
+
+      // Allow the arrival sound to finish naturally
 
     };
 
   }, [launched, muted]);
 
   return (
+
     <>
+
+      {/* Continuous space ambience */}
 
       <audio
         ref={ambienceRef}
@@ -110,12 +197,16 @@ function CinematicAudio({ launched }) {
         loop
       />
 
+      {/* Engine ignition */}
+
       <audio
         ref={ignitionRef}
         src="/audio/engine-ignition.wav"
         preload="auto"
         muted={muted}
       />
+
+      {/* Hyperspace acceleration */}
 
       <audio
         ref={hyperspaceRef}
@@ -124,6 +215,8 @@ function CinematicAudio({ launched }) {
         muted={muted}
       />
 
+      {/* Celestial arrival */}
+
       <audio
         ref={transitionRef}
         src="/audio/cinematic-transition.wav"
@@ -131,9 +224,14 @@ function CinematicAudio({ launched }) {
         muted={muted}
       />
 
+      {/* Universal sound controls */}
+
       {!launched && (
+
         <button
-          className="cinematic-audio-button"
+          className={`cinematic-audio-button ${
+            !isLoadingPage ? "universal-audio-button" : ""
+          }`}
           onClick={toggleAudio}
           aria-label={muted ? "Enable sound" : "Mute sound"}
           aria-pressed={!muted}
@@ -151,9 +249,11 @@ function CinematicAudio({ launched }) {
           </span>
 
         </button>
+
       )}
 
     </>
+
   );
 }
 

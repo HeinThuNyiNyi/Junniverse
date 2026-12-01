@@ -1,0 +1,629 @@
+/* =========================================
+   JUNNIVERSE
+   HOME GRAND OPENING + SPACIER CARDS
+   Loaded last, so these win over older Home styles.
+   Only opacity/transform are animated (cheap for the GPU).
+   --opening-delay is set by Home.jsx: how long to wait for
+   the deep-space fade to lift (0 on a direct visit).
+========================================= */
+
+/* Extend Home up behind the shared transparent navbar, so the
+   sun sits in the top-left corner of the screen */
+
+.home-page {
+  margin-top: calc(-1 * var(--site-navbar-height, 0px));
+  padding-top: var(--site-navbar-height, 0px);
+}
+
+/* =========================================
+   SUNRISE
+   The corner sun flares up from a point, then settles
+   into its normal flicker
+========================================= */
+
+.home-page::before {
+  animation:
+    solarSunrise
+    2.6s
+    cubic-bezier(0.2, 0.8, 0.2, 1)
+    var(--opening-delay, 0s)
+    both,
+
+    dramaticSolarFlare
+    14s
+    ease-in-out
+    calc(var(--opening-delay, 0s) + 2.6s)
+    infinite;
+}
+
+@keyframes solarSunrise {
+
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  45% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+
+}
+
+/* =========================================
+   OPENING LAYER (behind the hero)
+========================================= */
+
+.home-page .home-hero {
+  isolation: isolate;
+}
+
+.home-opening {
+  position: absolute;
+  inset: -120px -8% 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  /* Fade out at the bottom instead of stopping at a hard edge
+     (visible on pages with a short hero, like Portfolio) */
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 55%,
+    transparent 100%
+  );
+}
+
+/* Parallax layers (moved by the mouse in HomeOpening.jsx) */
+
+.opening-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* =========================================
+   NEBULA CLOUDS
+========================================= */
+
+.opening-nebula {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+
+  animation:
+    nebulaAppear
+    2.4s
+    ease-out
+    calc(var(--opening-delay, 0s) + 0.3s)
+    forwards,
+
+    nebulaDrift
+    28s
+    ease-in-out
+    infinite
+    alternate;
+}
+
+.opening-nebula-violet {
+  top: 5%;
+  left: 30%;
+  width: 60vw;
+  height: 45vw;
+  max-width: 900px;
+  max-height: 680px;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(139, 92, 246, 0.30),
+    rgba(139, 92, 246, 0.10) 40%,
+    transparent 70%
+  );
+}
+
+.opening-nebula-blue {
+  top: 35%;
+  left: -10%;
+  width: 55vw;
+  height: 40vw;
+  max-width: 820px;
+  max-height: 600px;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(59, 130, 246, 0.26),
+    rgba(59, 130, 246, 0.08) 45%,
+    transparent 70%
+  );
+
+  animation-duration: 2.4s, 34s;
+}
+
+.opening-nebula-teal {
+  top: 30%;
+  right: -10%;
+  width: 45vw;
+  height: 38vw;
+  max-width: 700px;
+  max-height: 580px;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(35, 213, 232, 0.18),
+    rgba(35, 213, 232, 0.05) 45%,
+    transparent 70%
+  );
+
+  animation-duration: 2.4s, 40s;
+}
+
+@keyframes nebulaAppear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nebulaDrift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(4%, -3%) scale(1.12);
+  }
+}
+
+/* =========================================
+   AURORA RIBBON
+   Soft bands of light waving slowly across the top
+========================================= */
+
+.opening-aurora {
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 55%;
+  opacity: 0;
+
+  animation:
+    nebulaAppear
+    3s
+    ease-out
+    calc(var(--opening-delay, 0s) + 0.8s)
+    forwards;
+}
+
+.aurora-ribbon {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  border-radius: 50%;
+  transform-origin: center;
+}
+
+.aurora-ribbon-one {
+  top: 20%;
+
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(35, 213, 232, 0.16),
+    rgba(52, 211, 153, 0.08) 40%,
+    transparent 70%
+  );
+
+  animation: auroraWave 16s ease-in-out infinite alternate;
+}
+
+.aurora-ribbon-two {
+  top: 32%;
+
+  background: radial-gradient(
+    ellipse 45% 50% at 50% 50%,
+    rgba(139, 92, 246, 0.16),
+    rgba(99, 102, 241, 0.07) 45%,
+    transparent 70%
+  );
+
+  animation: auroraWave 22s ease-in-out -6s infinite alternate-reverse;
+}
+
+@keyframes auroraWave {
+
+  0% {
+    transform: translateX(-12%) skewY(-4deg) scaleY(0.8);
+  }
+
+  50% {
+    transform: translateX(4%) skewY(3deg) scaleY(1.15);
+  }
+
+  100% {
+    transform: translateX(14%) skewY(-2deg) scaleY(0.9);
+  }
+
+}
+
+/* =========================================
+   FLOATING STAR DUST
+========================================= */
+
+.opening-star-dust {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+
+  animation:
+    nebulaAppear
+    2s
+    ease-out
+    calc(var(--opening-delay, 0s) + 0.6s)
+    forwards;
+}
+
+.star-dust {
+  position: absolute;
+  border-radius: 50%;
+
+  background: #DCE8FF;
+  box-shadow: 0 0 6px rgba(160, 200, 255, 0.9);
+
+  animation: starDustFloat linear infinite;
+}
+
+.star-dust-gold {
+  background: #FFE4A3;
+  box-shadow: 0 0 6px rgba(245, 199, 107, 0.9);
+}
+
+@keyframes starDustFloat {
+
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  15% {
+    opacity: 0.9;
+  }
+
+  80% {
+    opacity: 0.6;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-160px);
+  }
+
+}
+
+/* =========================================
+   SUNLIGHT SWEEP (plays once)
+========================================= */
+
+.opening-light-sweep {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 35%;
+  height: 140%;
+
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 228, 170, 0.0) 30%,
+    rgba(255, 228, 170, 0.16) 50%,
+    rgba(255, 228, 170, 0.0) 70%,
+    transparent 100%
+  );
+
+  transform: translateX(-120%) skewX(-18deg);
+  opacity: 0;
+
+  animation:
+    lightSweep
+    2.2s
+    cubic-bezier(0.4, 0, 0.2, 1)
+    calc(var(--opening-delay, 0s) + 0.5s)
+    forwards;
+}
+
+@keyframes lightSweep {
+
+  0% {
+    opacity: 0;
+    transform: translateX(-120%) skewX(-18deg);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(380%) skewX(-18deg);
+  }
+
+}
+
+/* =========================================
+   SHOOTING STARS
+========================================= */
+
+.opening-shooting-star {
+  position: absolute;
+  width: 160px;
+  height: 1.5px;
+  border-radius: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 225, 255, 0.5) 60%,
+    #FFFFFF
+  );
+
+  opacity: 0;
+  transform: rotate(18deg) translateX(0);
+
+  animation: shootingStar 9s linear infinite;
+}
+
+.opening-star-one {
+  top: 18%;
+  left: 15%;
+  animation-delay: calc(var(--opening-delay, 0s) + 0.9s);
+}
+
+.opening-star-two {
+  top: 10%;
+  left: 55%;
+  width: 120px;
+  animation-delay: calc(var(--opening-delay, 0s) + 1.6s);
+  animation-duration: 12s;
+}
+
+.opening-star-three {
+  top: 45%;
+  left: 35%;
+  width: 100px;
+  animation-delay: calc(var(--opening-delay, 0s) + 2.4s);
+  animation-duration: 15s;
+}
+
+@keyframes shootingStar {
+
+  0% {
+    opacity: 0;
+    transform: rotate(18deg) translateX(0);
+  }
+
+  2% {
+    opacity: 1;
+  }
+
+  9% {
+    opacity: 0;
+    transform: rotate(18deg) translateX(420px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(18deg) translateX(420px);
+  }
+
+}
+
+/* =========================================
+   NAME SHIMMER — gold to starlight
+========================================= */
+
+.home-page .home-name-shine {
+  background: linear-gradient(
+    110deg,
+    #FFFFFF 10%,
+    #FFE4A3 30%,
+    #F5C76B 42%,
+    #FFFFFF 55%,
+    #9EC9FF 72%,
+    #FFFFFF 90%
+  );
+
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: homeNameShine 8s linear infinite;
+}
+
+/* =========================================
+   ROLE HIGHLIGHT — "Full Stack Developer"
+========================================= */
+
+.home-page .home-hero-content h2 {
+  margin-top: 4px;
+}
+
+.home-role-highlight {
+  display: inline-block;
+
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  background: linear-gradient(
+    110deg,
+    #75B8FF 0%,
+    #23D5E8 30%,
+    #A78BFA 60%,
+    #75B8FF 100%
+  );
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(0 0 14px rgba(84, 140, 255, 0.45));
+  animation: homeNameShine 6s linear infinite;
+}
+
+/* =========================================
+   SATURN HALO
+========================================= */
+
+.home-page .home-planet-container::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80%;
+  aspect-ratio: 1;
+  z-index: -1;
+  pointer-events: none;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 150, 0.22) 0%,
+    rgba(245, 199, 107, 0.08) 35%,
+    rgba(139, 92, 246, 0.06) 55%,
+    transparent 70%
+  );
+
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+
+  animation:
+    saturnHaloRise
+    2.4s
+    ease-out
+    calc(var(--opening-delay, 0s) + 0.4s)
+    forwards;
+}
+
+@keyframes saturnHaloRise {
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* =========================================
+   SPACIER CARDS
+   See-through glass so the galaxy shows behind them,
+   with brighter nebula colour and glowing edges
+========================================= */
+
+.home-page .home-preview {
+  background:
+    radial-gradient(
+      ellipse at 85% 10%,
+      rgba(var(--cloud), 0.30),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 10% 95%,
+      rgba(139, 92, 246, 0.20),
+      transparent 55%
+    ),
+    rgba(10, 18, 42, 0.42);
+
+  border-color: rgba(var(--cloud), 0.5);
+
+  box-shadow:
+    0 0 40px rgba(var(--cloud), 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 60px rgba(var(--cloud), 0.08);
+}
+
+/* Show more of the real galaxy texture inside the cards */
+
+.home-page .home-preview .cosmic-nebula {
+  opacity: 0.42;
+}
+
+/* Inner cards: lighter glass with a coloured glow */
+
+.home-page :is(.home-skill-card, .home-project-card, .home-contact-item) {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(var(--cloud), 0.24),
+      rgba(14, 24, 56, 0.40)
+    );
+
+  border-color: rgba(var(--cloud), 0.40);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 18px rgba(var(--cloud), 0.10);
+}
+
+/* Slightly brighter body text on the lighter cards */
+
+.home-page .home-preview p {
+  color: #C9D2E3;
+}
+
+/* =========================================
+   MOBILE + ACCESSIBILITY
+========================================= */
+
+@media (max-width: 600px) {
+
+  .opening-shooting-star,
+  .star-dust:nth-child(2n) {
+    display: none;
+  }
+
+  .home-page::before {
+    animation: none;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .home-page::before,
+  .opening-nebula,
+  .opening-aurora,
+  .aurora-ribbon,
+  .opening-star-dust,
+  .star-dust,
+  .opening-light-sweep,
+  .opening-shooting-star,
+  .home-page .home-name-shine,
+  .home-page .home-planet-container::after {
+    animation: none !important;
+  }
+
+  .opening-nebula,
+  .opening-aurora,
+  .home-page .home-planet-container::after {
+    opacity: 1;
+  }
+
+  .opening-star-dust {
+    display: none;
+  }
+
+  .home-page .home-planet-container::after {
+    transform: translate(-50%, -50%);
+  }
+
+}

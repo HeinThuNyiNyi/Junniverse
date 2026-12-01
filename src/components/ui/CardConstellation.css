@@ -1,0 +1,144 @@
+/* =========================================
+   CARD CONSTELLATION
+   A glowing constellation in a card's top-right corner.
+   The card sets --cc ("r, g, b") for its colour, and should be
+   position: relative + isolation: isolate (see .has-constellation).
+========================================= */
+
+.has-constellation {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.card-constellation {
+  --cc-color: var(--cc, 117, 184, 255);
+
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: -1;
+
+  width: min(48%, 190px);
+  height: 64px;
+
+  pointer-events: none;
+  opacity: 0.7;
+
+  transition: opacity 0.4s ease;
+}
+
+/* Bottom-right corner (when the top-right is taken) */
+.card-constellation.bottom {
+  top: auto;
+  bottom: 12px;
+}
+
+/* Bigger version for large cards */
+.card-constellation.large {
+  top: 22px;
+  right: 26px;
+  width: min(40%, 320px);
+  height: 110px;
+}
+
+.card-constellation svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.card-constellation polyline {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.card-constellation-glow {
+  stroke: rgba(var(--cc-color), 0.18);
+  stroke-width: 5;
+}
+
+.card-constellation-line {
+  stroke: rgba(var(--cc-color), 0.65);
+  stroke-width: 1;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+/* Stars */
+
+.card-constellation i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+
+  background: #FFFFFF;
+  box-shadow:
+    0 0 6px rgb(var(--cc-color)),
+    0 0 12px rgba(var(--cc-color), 0.7);
+
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card-constellation.large i {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+}
+
+.card-constellation i.twinkle {
+  animation: cardStarTwinkle 3.2s ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+@keyframes cardStarTwinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* =========================================
+   HOVER: lines trace themselves in, stars swell, edge glows
+========================================= */
+
+.has-constellation:hover .card-constellation,
+.has-constellation:focus-visible .card-constellation {
+  opacity: 1;
+}
+
+.has-constellation:hover .card-constellation-line,
+.has-constellation:focus-visible .card-constellation-line {
+  stroke: rgba(255, 255, 255, 0.95);
+  animation: cardConstellationTrace 0.9s ease-out both;
+}
+
+.has-constellation:hover .card-constellation-glow {
+  stroke: rgba(var(--cc-color), 0.4);
+}
+
+.has-constellation:hover .card-constellation i {
+  transform: scale(1.6);
+}
+
+@keyframes cardConstellationTrace {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 600px) {
+  .card-constellation {
+    width: min(42%, 140px);
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-constellation i.twinkle,
+  .has-constellation:hover .card-constellation-line {
+    animation: none;
+  }
+}

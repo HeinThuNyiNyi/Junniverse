@@ -1,65 +1,30 @@
 import Saturn from "../../components/galaxy/Saturn";
 import CosmicEffects from "../../components/galaxy/CosmicEffects";
-import { Link } from "react-router-dom";
+import HomeOpening from "./HomeOpening";
+import { AboutPreview, PortfolioPreview } from "./HomePreviews";
+import { Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
+import CINEMATIC from "../../config/cinematicConfig";
 import {
-  Code2, Palette, Users, Sparkles, Mail, Briefcase as Linkedin, GitBranch as Github,
-  Orbit,
   ArrowRight,
   ChevronDown,
 } from "lucide-react";
 
 import "./Home.css";
 import "./HomeEffects.css";
+import "./CelestialHome.css";
+import "./HomeOpening.css";
+import "./HomeCards.css";
 
 function Home() {
   const reducedMotion = useReducedMotion();
-  const skillIcons = { Development: Code2, Design: Palette, Leadership: Users, AI: Sparkles };
+  const location = useLocation();
 
-  // Featured skills
-  const skills = [
-    {
-      title: "Development",
-      description: "Frontend & Backend",
-    },
-    {
-      title: "Design",
-      description: "UI/UX & Prototyping",
-    },
-    {
-      title: "Leadership",
-      description: "Teamwork & CCA",
-    },
-    {
-      title: "AI",
-      description: "Artificial Intelligence",
-    },
-  ];
-
-  // Featured projects
-  const projects = [
-    {
-      number: "01",
-      category: "FULL STACK",
-      title: "CampusCycle",
-      description: "Student marketplace",
-      color: "blue",
-    },
-    {
-      number: "02",
-      category: "AI APPLICATION",
-      title: "StudyBuddy Butler",
-      description: "AI-powered study assistant",
-      color: "purple",
-    },
-    {
-      number: "03",
-      category: "UI/UX DESIGN",
-      title: "EcoThread",
-      description: "Sustainable fashion website",
-      color: "cyan",
-    },
-  ];
+  // After the spaceship journey, wait for the darkness
+  // to start lifting before revealing the hero
+  const arrivalDelay = location.state?.celestialArrival
+    ? (CINEMATIC.timing.arrivalHold + CINEMATIC.timing.homeReveal * 0.3) / 1000
+    : 0;
 
   // Scroll to the About preview
   function exploreUniverse() {
@@ -93,27 +58,10 @@ function Home() {
   };
 
   return (
-    <div className="home-page home-cinematic-entry">
-
-      {/* =========================
-          NAVIGATION BAR
-      ========================= */}
-
-      <header className="home-navbar">
-
-        <Link to="/home" className="home-logo">
-          <Orbit size={26} />
-          <span>Junniverse</span>
-        </Link>
-
-        <nav className="home-nav-links">
-          <Link to="/home" className="active">Home</Link>
-          <Link to="/about">About</Link>
-          <Link to="/portfolio">Portfolio</Link>
-          <Link to="/contact">Contact</Link>
-        </nav>
-
-      </header>
+    <div
+      className="home-page"
+      style={{ "--opening-delay": `${arrivalDelay}s` }}
+    >
 
       <main className="home-main">
 
@@ -123,15 +71,19 @@ function Home() {
 
         <section className="home-hero">
 
+          {/* Grand opening: nebula, light sweep, shooting stars */}
+
+          <HomeOpening />
+
           <div className="home-hero-grid">
 
             {/* Left: Personal introduction */}
 
             <motion.div
               className="home-hero-content"
-              initial={{ opacity: 0, x: -30 }}
+              initial={reducedMotion ? false : { opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1, delay: 1 }}
+              transition={{ duration: 0.8, delay: 0.1 + arrivalDelay }}
             >
 
               <span className="home-section-label">
@@ -141,9 +93,7 @@ function Home() {
               <h1>Hi, I'm <span className="home-name-shine">June.</span></h1>
 
               <h2>
-                Developer. Designer.
-                <br />
-                Problem Solver.
+                <span className="home-role-highlight">Full Stack Developer</span>
               </h2>
 
               <p>
@@ -176,12 +126,16 @@ function Home() {
 
             <motion.div
               className="home-planet-container"
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={reducedMotion ? false : { opacity: 0, scale: arrivalDelay ? 0.8 : 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.5, delay: 1 }}
+              transition={
+                arrivalDelay
+                  ? { duration: 1.4, delay: arrivalDelay + 0.2, ease: [0.16, 1, 0.3, 1] }
+                  : { duration: 0.8, delay: 0.1 }
+              }
             >
 
-              <Saturn />
+              <Saturn entranceDelay={arrivalDelay + 0.1} />
 
             </motion.div>
 
@@ -212,52 +166,13 @@ function Home() {
           {...revealAnimation}
         >
 
-          <CosmicEffects starCount={80} />
+          {/* 20 twinkling stars per card: 80 made scrolling lag */}
+          <CosmicEffects starCount={20} />
           <span className="home-scan" aria-hidden="true" />
+          <span className="card-watermark" aria-hidden="true">01</span>
 
-          <div className="about-preview-content">
-
-            <span className="home-section-label">
-              01 / ABOUT ME
-            </span>
-
-            <h2>Meet the Creator</h2>
-
-            <p>
-              I'm a Full Stack Development student who enjoys
-              turning ideas into reality, combining creativity,
-              technology and meaningful experiences.
-            </p>
-
-            <Link
-              to="/about"
-              className="home-button secondary"
-            >
-              Learn About Me
-              <ArrowRight size={15} />
-            </Link>
-
-          </div>
-
-          <div className="home-skills-grid">
-
-            {skills.map((skill, index) => (
-
-              <div
-                className="home-skill-card"
-                key={skill.title}
-                style={{ "--item-index": index }}
-              >
-
-                <h3>{(() => { const Icon = skillIcons[skill.title]; return <Icon size={19} aria-hidden="true" />; })()}{skill.title}</h3>
-
-                <p>{skill.description}</p>
-
-              </div>
-
-            ))}
-
-          </div>
+          {/* Mini About page: portrait, highlights, passions, journey */}
+          <AboutPreview />
 
         </motion.section>
 
@@ -272,61 +187,12 @@ function Home() {
           {...revealAnimation}
         >
 
-          <CosmicEffects starCount={110} />
+          <CosmicEffects starCount={20} />
           <span className="home-scan" aria-hidden="true" />
+          <span className="card-watermark" aria-hidden="true">02</span>
 
-          <span className="home-section-label">
-            02 / PORTFOLIO
-          </span>
-
-          <h2>A Glimpse of My Work</h2>
-
-          <p>
-            Selected projects from my digital universe.
-          </p>
-
-          <div className="home-project-grid">
-
-            {projects.map((project, index) => (
-
-              <Link
-                to="/portfolio"
-                className="home-project-card"
-                key={project.title}
-                style={{ "--item-index": index }}
-              >
-
-                <div
-                  className={`project-thumbnail ${project.color}`}
-                >
-
-                  <span>{project.number}</span>
-
-                  <Orbit size={55} />
-
-                </div>
-
-                <span className="project-category">
-                  {project.category}
-                </span>
-
-                <h3>{project.title}</h3>
-
-                <p>{project.description}</p>
-
-              </Link>
-
-            ))}
-
-          </div>
-
-          <Link
-            to="/portfolio"
-            className="home-button secondary"
-          >
-            View All Projects
-            <ArrowRight size={15} />
-          </Link>
+          {/* Mini Portfolio page: station counts + featured projects */}
+          <PortfolioPreview />
 
         </motion.section>
 
@@ -341,8 +207,9 @@ function Home() {
           {...revealAnimation}
         >
 
-          <CosmicEffects starCount={80} />
+          <CosmicEffects starCount={20} />
           <span className="home-scan" aria-hidden="true" />
+          <span className="card-watermark" aria-hidden="true">03</span>
 
           <div className="contact-preview-content">
 
@@ -367,85 +234,11 @@ function Home() {
 
           </div>
 
-          <div className="home-contact-links">
-
-            <Link
-              to="/contact"
-              className="home-contact-item"
-            >
-              <div>
-                <h3><Mail size={16} aria-hidden="true" /> EMAIL</h3>
-                <p>Send me a message</p>
-              </div>
-
-              <ArrowRight size={16} />
-            </Link>
-
-            <Link
-              to="/contact"
-              className="home-contact-item"
-            >
-              <div>
-                <h3><Linkedin size={16} aria-hidden="true" /> LINKEDIN</h3>
-                <p>Connect with me</p>
-              </div>
-
-              <ArrowRight size={16} />
-            </Link>
-
-            <a
-              href="https://github.com/HeinThuNyiNyi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="home-contact-item"
-            >
-              <div>
-                <h3><Github size={16} aria-hidden="true" /> GITHUB</h3>
-                <p>Explore my repositories</p>
-              </div>
-
-              <ArrowRight size={16} />
-            </a>
-
-          </div>
-
         </motion.section>
 
       </main>
 
-      {/* =========================
-          FOOTER
-      ========================= */}
-
-      <footer className="home-footer">
-
-        <div className="home-footer-brand">
-          <h3>Junniverse</h3>
-
-          <p>
-            Exploring creativity, passion and endless possibilities.
-          </p>
-        </div>
-
-        <div className="home-footer-right">
-
-          <div className="home-footer-links">
-
-            <Link to="/home">Home</Link>
-            <Link to="/about">About</Link>
-            <Link to="/portfolio">Portfolio</Link>
-            <Link to="/contact">Contact</Link>
-
-          </div>
-
-          <p>
-            © {new Date().getFullYear()} Junniverse.
-            All rights reserved.
-          </p>
-
-        </div>
-
-      </footer>
+      {/* Footer is shared: components/layout/Footer.jsx */}
 
     </div>
   );

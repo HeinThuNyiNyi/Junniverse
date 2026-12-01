@@ -1,0 +1,784 @@
+/* =========================================
+   JUNNIVERSE
+   GRAND, INTERACTIVE HOME CARDS + FOOTER LINKS
+   Loaded last, so these win over older Home styles.
+   Kept light: transforms/opacity only, no blur filters.
+   --accent and --cloud (r,g,b) come from each section
+   (blue / purple / cyan, set in HomeEffects.css).
+========================================= */
+
+/* =========================================
+   LIGHTER BASE EFFECTS
+   (the old ones blurred and repainted every frame)
+========================================= */
+
+/* Soft gradients already look blurry; drop the costly blur */
+.home-page .cosmic-aurora {
+  filter: none;
+}
+
+/* Border glow pulses with opacity instead of a repainted shadow */
+.home-page .cosmic-border {
+  border-color: rgba(var(--cloud), 0.45);
+  box-shadow: inset 0 0 30px rgba(var(--cloud), 0.14);
+  animation: cardBorderGlow 5s ease-in-out infinite;
+}
+
+@keyframes cardBorderGlow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+/* No frosted-glass blur on the small cards */
+.home-page :is(.home-skill-card, .home-project-card, .home-contact-item) {
+  backdrop-filter: none;
+}
+
+/* Icons: steady glow instead of an animated filter */
+.home-page .home-skill-card h3 svg {
+  animation: none;
+  filter: none;
+  color: #FFFFFF;
+}
+
+/* =========================================
+   SECTION CARDS
+========================================= */
+
+.home-page .home-preview {
+  border-radius: 22px;
+
+  /* Clip (not hidden): hidden content can still be scrolled
+     sideways by focus/scrollIntoView, clip can't be */
+  overflow: clip;
+}
+
+/* Two comets of light racing around the edges */
+
+.home-page .cosmic-border::before,
+.home-page .cosmic-border::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+}
+
+.home-page .cosmic-border::before {
+  top: -1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent calc(100% - 180px),
+    rgba(var(--cloud), 0.9) calc(100% - 30px),
+    #FFFFFF 100%
+  );
+
+  animation: cometTop 7s linear infinite;
+}
+
+.home-page .cosmic-border::after {
+  bottom: -1px;
+
+  background: linear-gradient(
+    270deg,
+    transparent calc(100% - 180px),
+    rgba(var(--cloud), 0.9) calc(100% - 30px),
+    #FFFFFF 100%
+  );
+
+  animation: cometBottom 7s linear 3.5s infinite;
+}
+
+@keyframes cometTop {
+  0% { transform: translateX(-100%); opacity: 0; }
+  5% { opacity: 1; }
+  45% { opacity: 1; }
+  50%, 100% { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes cometBottom {
+  0% { transform: translateX(100%); opacity: 0; }
+  5% { opacity: 1; }
+  45% { opacity: 1; }
+  50%, 100% { transform: translateX(-100%); opacity: 0; }
+}
+
+/* Brighter spotlight that follows the mouse, in the section colour */
+
+.home-page .cosmic-spotlight {
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(var(--cloud), 0.24),
+    transparent 70%
+  );
+}
+
+/* Big outlined section number in the corner */
+
+.card-watermark {
+  position: absolute;
+  right: 3%;
+  bottom: -4%;
+  z-index: -1;
+  pointer-events: none;
+
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(120px, 16vw, 240px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -6px;
+
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(var(--cloud), 0.28);
+
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.8s ease;
+
+  opacity: 0.8;
+}
+
+.home-page .home-preview:hover .card-watermark {
+  transform: translateY(-10px) scale(1.04);
+  opacity: 1;
+}
+
+/* =========================================
+   SKILL CARDS
+========================================= */
+
+.home-page .home-skill-card {
+  padding: 22px 18px;
+  border-radius: 14px;
+
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.home-page .home-skill-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: var(--accent);
+
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.35),
+    0 0 30px rgba(var(--cloud), 0.3);
+}
+
+/* Glowing accent line that grows along the bottom on hover */
+
+.home-page .home-skill-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    transparent
+  );
+
+  transform: scaleX(0);
+  transition: transform 0.5s ease;
+}
+
+.home-page .home-skill-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Orb sits above the title, so long titles never get cut off */
+
+.home-page .home-skill-card h3 {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Icon orb */
+
+.skill-orb {
+  position: relative;
+  flex-shrink: 0;
+
+  display: inline-grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 0.4),
+    rgba(var(--cloud), 0.45) 45%,
+    rgba(var(--cloud), 0.1) 78%
+  );
+
+  box-shadow: 0 0 16px rgba(var(--cloud), 0.5);
+
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Orbit ring that appears and spins on hover */
+
+.skill-orb::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+
+  border: 1px dashed rgba(var(--cloud), 0.75);
+
+  opacity: 0;
+  transform: scale(0.7);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s ease;
+}
+
+.home-page .home-skill-card:hover .skill-orb {
+  transform: scale(1.12);
+}
+
+.home-page .home-skill-card:hover .skill-orb::after {
+  opacity: 1;
+  transform: scale(1);
+  animation: orbSpin 5s linear infinite;
+}
+
+@keyframes orbSpin {
+  to { transform: scale(1) rotate(360deg); }
+}
+
+/* =========================================
+   PROJECT CARDS — MINI PLANETS
+========================================= */
+
+.home-page .home-project-card {
+  padding: 12px;
+  border-radius: 16px;
+
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s ease,
+    border-color 0.5s ease;
+}
+
+.home-page .home-project-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--accent);
+
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.4),
+    0 0 34px rgba(var(--cloud), 0.3);
+}
+
+/* Each project gets its own planet colour */
+
+.home-page .project-thumbnail.blue { --planet: #5B95FF; --planet-dark: #142C6E; }
+.home-page .project-thumbnail.purple { --planet: #B08BFF; --planet-dark: #2E1A63; }
+.home-page .project-thumbnail.cyan { --planet: #3FDCEA; --planet-dark: #0B3E4A; }
+
+/* Deep-space window with a few stars */
+
+.home-page .project-thumbnail {
+  height: 150px;
+  border-radius: 12px;
+
+  background:
+    radial-gradient(1px 1px at 18% 28%, #FFFFFF, transparent),
+    radial-gradient(1px 1px at 82% 22%, #FFFFFF, transparent),
+    radial-gradient(1.5px 1.5px at 72% 78%, #DCE8FF, transparent),
+    radial-gradient(1px 1px at 30% 82%, #FFFFFF, transparent),
+    radial-gradient(1px 1px at 55% 12%, #DCE8FF, transparent),
+    radial-gradient(
+      circle at 50% 55%,
+      color-mix(in srgb, var(--planet) 30%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(160deg, #0A1130, var(--planet-dark));
+}
+
+/* The planet */
+
+.home-page .project-thumbnail .project-planet {
+  position: relative;
+  top: auto;
+  left: auto;
+
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 32% 30%,
+    #FFFFFF 0%,
+    var(--planet) 30%,
+    var(--planet-dark) 78%
+  );
+
+  box-shadow:
+    0 0 30px color-mix(in srgb, var(--planet) 70%, transparent),
+    inset -10px -8px 18px rgba(0, 0, 0, 0.45);
+
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Its ring (top edge hidden so it looks like it goes behind) */
+
+.home-page .project-thumbnail .project-planet-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 118px;
+  height: 32px;
+  border-radius: 50%;
+
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-top-color: transparent;
+
+  transform: translate(-50%, -50%) rotate(-18deg);
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.home-page .home-project-card:hover .project-planet {
+  transform: scale(1.2) rotate(-10deg);
+}
+
+.home-page .home-project-card:hover .project-planet-ring {
+  transform: translate(-50%, -50%) rotate(-4deg) scaleX(1.08);
+}
+
+/* "Explore →" slides in on hover */
+
+.home-page .project-thumbnail .project-explore {
+  top: auto;
+  left: auto;
+  right: 14px;
+  bottom: 12px;
+
+  color: #FFFFFF;
+  font-size: 11px;
+  letter-spacing: 1px;
+
+  opacity: 0;
+  transform: translateX(-10px);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.home-page .home-project-card:hover .project-explore {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* =========================================
+   01 / MEET THE CREATOR — mini About
+========================================= */
+
+.home-creator {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 4px 0 20px;
+}
+
+.home-creator-photo {
+  flex-shrink: 0;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+
+  border: 2px solid rgba(var(--cloud), 0.8);
+  box-shadow: 0 0 22px rgba(var(--cloud), 0.45);
+}
+
+.home-page .home-creator p {
+  margin: 0;
+}
+
+/* Highlight tiles (GPA, started at RP) */
+.home-creator-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.home-creator-stats li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 16px;
+  border-radius: 14px;
+
+  background: rgba(var(--cloud), 0.12);
+  border: 1px solid rgba(var(--cloud), 0.35);
+}
+
+.home-creator-stats strong {
+  font-family: var(--font-heading, sans-serif);
+  font-size: 26px;
+  line-height: 1;
+
+  background: linear-gradient(180deg, #FFFFFF, #9EC9FF);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.home-creator-stats span {
+  color: #E5EDFF;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.home-creator-stats small {
+  display: block;
+  color: #9FB0CF;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* Passions as coloured chips */
+.home-creator-passions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.home-creator-passions > span {
+  margin-right: 4px;
+  color: #9FB0CF;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.home-creator-passions em {
+  padding: 5px 12px;
+  border-radius: 14px;
+
+  color: #FFFFFF;
+  font-size: 12px;
+  font-style: normal;
+
+  background: rgba(var(--accent-rgb), 0.18);
+  border: 1px solid rgba(var(--accent-rgb), 0.55);
+}
+
+/* Compact journey timeline */
+.home-journey-mini {
+  position: relative;
+  padding: 24px 26px;
+  border-radius: 18px;
+
+  background: rgba(10, 18, 42, 0.45);
+  border: 1px solid rgba(var(--cloud), 0.3);
+}
+
+.home-journey-label {
+  color: rgb(var(--cloud));
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.home-journey-mini ol {
+  position: relative;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The line joining the stars */
+.home-journey-mini ol::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 6px;
+  width: 1px;
+  background: linear-gradient(rgba(var(--cloud), 0.7), rgba(var(--cloud), 0.15));
+}
+
+.home-journey-mini li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.home-journey-mini li + li {
+  margin-top: 14px;
+}
+
+/* Glowing star dot in each milestone's colour */
+.home-journey-mini li::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+
+  background: radial-gradient(circle, #FFFFFF 0 25%, var(--star-color) 45%, transparent 75%);
+  box-shadow: 0 0 10px var(--star-color);
+}
+
+.home-journey-year {
+  display: block;
+  color: var(--star-color);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.home-journey-title {
+  display: block;
+  color: #F7F9FC;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================================
+   02 / A GLIMPSE OF MY WORK — mini Portfolio
+========================================= */
+
+/* The four stations with live counts */
+.home-station-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0 8px;
+}
+
+.home-station-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  padding: 14px 10px;
+  border-radius: 14px;
+  text-decoration: none;
+
+  background: rgba(var(--st), 0.12);
+  border: 1px solid rgba(var(--st), 0.45);
+
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.home-station-stat:hover,
+.home-station-stat:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgb(var(--st));
+  box-shadow: 0 0 22px rgba(var(--st), 0.35);
+}
+
+.home-station-stat strong {
+  color: #FFFFFF;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 28px;
+  line-height: 1;
+  text-shadow: 0 0 14px rgba(var(--st), 0.8);
+}
+
+.home-station-stat span {
+  color: rgb(var(--st));
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Featured projects with their real pictures */
+.home-page .project-thumbnail.is-photo {
+  background: #070C22;
+}
+
+.home-page .project-thumbnail.is-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.home-page .project-thumbnail.is-photo img.is-contained {
+  object-fit: contain;
+}
+
+.home-page .home-project-card:hover .project-thumbnail.is-photo img {
+  transform: scale(1.06);
+}
+
+/* "Explore →" sits above the photo */
+.home-page .project-thumbnail.is-photo .project-explore {
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(5, 8, 22, 0.7);
+}
+
+/* Keep summaries to three lines */
+.home-page .home-project-card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 700px) {
+
+  .home-station-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-creator {
+    align-items: flex-start;
+  }
+
+}
+
+/* =========================================
+   LET'S CONNECT — CENTRED FINALE
+========================================= */
+
+.home-page .home-contact-preview {
+  display: block;
+  padding-top: 70px;
+  padding-bottom: 70px;
+  text-align: center;
+}
+
+.home-page .contact-preview-content p {
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-page .home-contact-preview h2 {
+  font-size: clamp(32px, 4vw, 52px);
+}
+
+/* Glowing, gently pulsing call-to-action */
+
+.home-page .home-contact-preview .home-button.primary {
+  margin-top: 10px;
+  animation: ctaPulse 2.8s ease-out infinite;
+}
+
+@keyframes ctaPulse {
+  0% { box-shadow: 0 0 0 0 rgba(var(--cloud), 0.55); }
+  70% { box-shadow: 0 0 0 16px rgba(var(--cloud), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--cloud), 0); }
+}
+
+/* =========================================
+   FOOTER SOCIAL LINKS
+========================================= */
+
+/* Room at the bottom so the floating sound button
+   doesn't cover the copyright line */
+.home-page .home-footer {
+  padding-bottom: 90px;
+}
+
+.home-footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+  border-radius: 30px;
+
+  border: 1px solid rgba(84, 140, 255, 0.35);
+  background: rgba(20, 32, 70, 0.35);
+
+  color: #C9D2E3;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+.footer-social-link svg {
+  color: #23D5E8;
+}
+
+.footer-social-link:hover,
+.footer-social-link:focus-visible {
+  transform: translateY(-3px);
+  color: #FFFFFF;
+  border-color: #23D5E8;
+  box-shadow: 0 0 18px rgba(35, 213, 232, 0.35);
+}
+
+/* =========================================
+   MOBILE + ACCESSIBILITY
+========================================= */
+
+@media (max-width: 600px) {
+
+  .card-watermark {
+    font-size: 110px;
+    letter-spacing: -3px;
+  }
+
+  .home-page .home-contact-preview {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .home-page .cosmic-border,
+  .home-page .cosmic-border::before,
+  .home-page .cosmic-border::after,
+  .home-page .home-skill-card:hover .skill-orb::after,
+  .home-page .home-contact-preview .home-button.primary {
+    animation: none;
+  }
+
+  .home-page .cosmic-border::before,
+  .home-page .cosmic-border::after {
+    display: none;
+  }
+
+}
