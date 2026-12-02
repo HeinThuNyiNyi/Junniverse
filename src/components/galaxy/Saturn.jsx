@@ -99,7 +99,7 @@ function Planet() {
 
   const ref = useRef();
 
-  const texture = useMemo(planetTexture, []);
+  const texture = useMemo(() => planetTexture(), []);
 
   useEffect(() => {
     return () => texture.dispose();
@@ -136,7 +136,7 @@ function Planet() {
 // Detailed planetary rings
 function Rings() {
 
-  const texture = useMemo(ringTexture, []);
+  const texture = useMemo(() => ringTexture(), []);
 
   const geometry = useMemo(() => {
 
@@ -217,6 +217,11 @@ function Orbits({ labels, paused }) {
     []
   );
 
+  const worldScale = useMemo(
+    () => new THREE.Vector3(),
+    []
+  );
+
   useFrame(({ camera, size }, dt) => {
 
     const aspect = size.width / size.height;
@@ -250,15 +255,32 @@ function Orbits({ labels, paused }) {
       const x = Math.cos(a) * radius;
       const z = Math.sin(a) * radius;
 
-      moons.current[i]?.position.set(x, 0, z);
+      const moon = moons.current[i];
 
-      world.set(x, 0, z).applyEuler(tilt);
+      // How far the planet has "arrived" (the entrance grows it
+      // from tiny to full size), so the label travels with it
+      let growth = 1;
+
+      if (moon) {
+        moon.position.set(x, 0, z);
+        moon.getWorldPosition(world);
+        growth = moon.getWorldScale(worldScale).x;
+      } else {
+        world.set(x, 0, z).applyEuler(tilt);
+      }
 
       projected.copy(world).project(camera);
 
       const element = labels.current[i];
 
       if (!element) return;
+
+      // Labels fade and grow in during the second half of the flight
+      const appear = THREE.MathUtils.clamp(
+        (growth - 0.35) / 0.65,
+        0,
+        1
+      );
 
       const px =
         (projected.x + 1) * size.width / 2;
@@ -275,10 +297,16 @@ function Orbits({ labels, paused }) {
 
       element.style.top = `${Math.max(
         22,
-        Math.min(size.height - 22, py - 29)
+        Math.min(size.height - 22, py - 29 * growth)
       )}px`;
 
-      element.style.opacity = "1";
+      element.style.opacity = String(appear);
+
+      element.style.transform =
+        `translate(-50%, -50%) scale(${0.7 + 0.3 * appear})`;
+
+      // Not clickable until it has mostly arrived
+      element.style.pointerEvents = appear > 0.6 ? "auto" : "none";
 
     });
 

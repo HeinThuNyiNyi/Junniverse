@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Feather, Zap, Music, X } from "lucide-react";
+import { Feather, Zap, Music, HeartHandshake, X } from "lucide-react";
 
 import { passions } from "../../data/about";
 import CardConstellation from "../../components/ui/CardConstellation";
@@ -9,7 +9,53 @@ const icons = {
   poetry: Feather,
   badminton: Zap,
   kpop: Music,
+  friends: HeartHandshake,
 };
+
+/* ========================================
+   NAME TAGS ON A PHOTO
+   Each tag: a glowing dot on the person (x, y), a thin line,
+   and a name label (lx, ly). All values are % of the photo.
+======================================== */
+
+function PhotoTags({ tags }) {
+  return (
+    <div className="photo-tags" aria-hidden="true">
+
+      {/* Lines: drawn in a 100x100 box stretched over the photo */}
+      <svg className="photo-tag-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {tags.map((tag) => (
+          <line
+            key={tag.name}
+            x1={tag.x}
+            y1={tag.y}
+            x2={tag.lx}
+            y2={tag.ly}
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+      </svg>
+
+      {tags.map((tag, index) => (
+        <span
+          key={tag.name}
+          className="photo-tag-dot"
+          style={{ left: `${tag.x}%`, top: `${tag.y}%`, "--tag-index": index }}
+        />
+      ))}
+
+      {tags.map((tag, index) => (
+        <span
+          key={tag.name}
+          className={`photo-tag-label${tag.me ? " is-me" : ""}`}
+          style={{ left: `${tag.lx}%`, top: `${tag.ly}%`, "--tag-index": index }}
+        >
+          {tag.name}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 /* ========================================
    POP-UP WINDOW
@@ -151,14 +197,17 @@ function PassionDialog({ passion, onClose }) {
             <div className={`passion-photos${passion.photos.length === 1 ? " is-single" : ""}`}>
               {passion.photos.map((photo) => (
                 <figure key={photo.src}>
-                  <img src={photo.src} alt={photo.caption} loading="lazy" />
+                  <div className="passion-photo-frame">
+                    <img src={photo.src} alt={photo.caption} loading="lazy" />
+                    {photo.tags && <PhotoTags tags={photo.tags} />}
+                  </div>
                   <figcaption>{photo.caption}</figcaption>
                 </figure>
               ))}
             </div>
           )}
 
-          {/* Badminton: list of details */}
+          {/* Badminton / My Circle: list of details */}
           {passion.list && (
             <div className="passion-list">
               <span>{passion.listTitle}</span>

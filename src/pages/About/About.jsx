@@ -186,7 +186,7 @@ function About() {
                 <p>Earth · Solar System</p>
               </div>
 
-              {/* Clickable passions: poetry, volunteering, K-pop */}
+              {/* Clickable passions: poetry, badminton, K-pop, friends */}
               <AboutPassions />
             </motion.div>
 

@@ -29,10 +29,6 @@
   border-color: rgba(var(--accent-rgb), 0.45);
 }
 
-/* Poetry spans the full width of the grid */
-.about-info-grid .about-passion-card.passion-poetry {
-  grid-column: 1 / -1;
-}
 
 .about-info-grid .about-passion-card > span {
   color: rgb(var(--accent-rgb));
@@ -386,9 +382,104 @@
   margin: 0;
 }
 
+/* Photo + its name tags share one box */
+.passion-photo-frame {
+  position: relative;
+}
+
+/* =========================================
+   NAME TAGS: dot on the person, thin line, glassy label.
+   They fade in one by one when the pop-up opens
+   (opacity/transform only).
+========================================= */
+
+.photo-tags {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.photo-tag-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  animation: photoTagIn 0.6s ease-out 0.35s forwards;
+}
+
+.photo-tag-lines line {
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 1;
+}
+
+.photo-tag-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow:
+    0 0 0 3px rgba(var(--accent-rgb), 0.35),
+    0 0 10px rgba(var(--accent-rgb), 0.9);
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  animation: photoTagPop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.35s + var(--tag-index) * 0.12s) forwards;
+}
+
+.photo-tag-label {
+  position: absolute;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.6);
+  background: rgba(8, 12, 32, 0.72);
+  color: #F7F9FC;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%) translateY(6px);
+  opacity: 0;
+  animation: photoTagLabel 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.45s + var(--tag-index) * 0.12s) forwards;
+}
+
+/* June's own tag stands out a little */
+.photo-tag-label.is-me {
+  background: rgba(var(--accent-rgb), 0.9);
+  border-color: transparent;
+  color: #1A0F14;
+}
+
+@keyframes photoTagIn {
+  to { opacity: 1; }
+}
+
+@keyframes photoTagPop {
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes photoTagLabel {
+  to { opacity: 1; transform: translate(-50%, -50%) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-tag-lines,
+  .photo-tag-dot,
+  .photo-tag-label {
+    animation: none;
+    opacity: 1;
+  }
+
+  .photo-tag-dot { transform: translate(-50%, -50%); }
+  .photo-tag-label { transform: translate(-50%, -50%); }
+}
+
 /* One photo: centred, not stretched across the panel */
 .passion-photos.is-single {
-  grid-template-columns: minmax(0, 300px);
+  grid-template-columns: minmax(0, 340px);
   justify-content: center;
   margin-top: 20px;
 }

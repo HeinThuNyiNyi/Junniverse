@@ -172,6 +172,39 @@ export const passions = [
       },
     ],
   },
+  {
+    id: "friends",
+    icon: "friends",
+    label: "PEOPLE",
+    title: "My Circle",
+    teaser: "The friends who keep me going",
+    accent: "251, 146, 120",
+    heading: "My Circle: The People Who Keep Me Going",
+    paragraphs: [
+      "Behind every project, late-night study session and little adventure are the friends who make the journey brighter. They are the people I laugh with, learn with and lean on.",
+      "My friends taught me what great teamwork really feels like: showing up for each other, celebrating the small wins and pushing each other to grow. It is the same spirit I bring to every team I join.",
+    ],
+    // tags: x/y = dot on the person, lx/ly = label (all % of the photo)
+    photos: [
+      {
+        src: "/images/passions/friends-1.jpg",
+        caption: "A night out with my circle",
+        tags: [
+          { name: "Thiha", x: 17.5, y: 26, lx: 13, ly: 15 },
+          { name: "Alvin", x: 51, y: 26, lx: 49, ly: 13 },
+          { name: "June (me)", x: 69, y: 34, lx: 82, ly: 24, me: true },
+          { name: "Ei", x: 15.5, y: 78, lx: 13, ly: 91 },
+          { name: "May", x: 56, y: 80, lx: 60, ly: 92 },
+        ],
+      },
+    ],
+    listTitle: "What friendship means to me",
+    list: [
+      "Showing up for each other, on good days and hard ones",
+      "Growing together and celebrating every small win",
+      "Badminton nights, food runs and endless laughter",
+    ],
+  },
 ];
 
 // Beyond the code

@@ -15,6 +15,9 @@ function Portfolio() {
   // Which station is docked (open), if any
   const [dockedId, setDockedId] = useState(null);
 
+  // Which stations have already warped in (so it plays once)
+  const [arrived, setArrived] = useState({});
+
   const docked = stations.find((station) => station.id === dockedId) ?? null;
 
   return (
@@ -48,14 +51,21 @@ function Portfolio() {
       {/* Four space stations */}
       <section className="station-field" aria-label="Portfolio stations">
 
+        {/* Each station warps in from deep space the first time it
+            scrolls into view (the animation itself is in CSS) */}
         {stations.map((station, index) => (
           <motion.div
             key={station.id}
-            className="station-slot"
-            initial={{ opacity: 0, y: 40, scale: 0.92 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, delay: index * 0.15 }}
+            className={`station-slot${arrived[station.id] ? " is-arrived" : ""}`}
+            style={{
+              "--arrive-delay": `${index * 0.15}s`,
+              // Where it warps in from: towards the middle of the field
+              "--warp-x": index % 2 === 0 ? "160px" : "-160px",
+            }}
+            viewport={{ once: true, amount: 0.35 }}
+            onViewportEnter={() =>
+              setArrived((current) => ({ ...current, [station.id]: true }))
+            }
           >
             <SpaceStation
               station={station}

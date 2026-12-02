@@ -37,7 +37,9 @@ function SpaceStation({ station, number, onDock }) {
       aria-haspopup="dialog"
     >
 
-      <span className="station-wrap" aria-hidden="true">
+      {/* Warp: flies the station in from deep space (Portfolio.css) */}
+      <span className="station-warp" aria-hidden="true">
+      <span className="station-wrap">
       <span className="station">
         <span className="station-glow" />
 
@@ -58,6 +60,10 @@ function SpaceStation({ station, number, onDock }) {
         <span className="station-light station-light-a" />
         <span className="station-light station-light-b" />
       </span>
+      </span>
+
+      {/* Ring of light that pulses out when it docks */}
+      <span className="station-dock-pulse" />
       </span>
 
       <span className="station-label">
