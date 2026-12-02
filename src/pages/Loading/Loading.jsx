@@ -123,7 +123,8 @@ function Loading({ onLaunch, onArrival }) {
       <div className="loading-intro">
 
         <span className="loading-label">
-          JUNNIVERSE — SPACE EXPEDITION
+          <strong className="loading-brand">JUNNIVERSE</strong>
+          <span className="loading-mission">Space Expedition</span>
         </span>
 
         <h1>Welcome Aboard</h1>
